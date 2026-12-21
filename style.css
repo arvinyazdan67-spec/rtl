@@ -5114,3 +5114,10 @@ html[data-theme="dark"] .notif-time {
         flex-basis: 36px;
     }
 }
+
+
+/* Shared delivery address selector */
+.address-picker-btn{display:inline-flex;align-items:center;gap:8px;border:0;background:transparent;color:inherit;padding:7px 10px;border-radius:10px;font:inherit;cursor:pointer;text-align:right;max-width:100%;}
+.address-picker-btn:hover{background:rgba(255,255,255,.12);}
+.main-menu-address.address-picker-btn{width:100%;color:var(--text);background:var(--surface-2);border:1px solid var(--border);}
+.address-picker-btn .selected-address-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:min(55vw,360px);}

@@ -1,2 +1,4 @@
-/* The site uses Font Awesome 4 class names: .fa.fa-bars, .fa.fa-user, etc. */
+/* The site uses Font Awesome 4 class names. */
 @import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css");
+/* Compatibility alias for the FA5 map-marker-alt name used in the HTML. */
+.fa-map-marker-alt:before { content: "\f041"; }

@@ -331,6 +331,14 @@ html[data-theme="dark"] .btn-outline-primary {
     font-weight: 600;
 }
 
+.account-login-link {
+    min-height: 42px;
+    justify-content: center;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    white-space: nowrap;
+}
+
 .theme-toggle {
     border: 1px solid var(--border) !important;
     background: var(--surface-2) !important;

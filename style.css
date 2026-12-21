@@ -5136,3 +5136,7 @@ html[data-theme="dark"] .notif-time {
 
 /* Safety override: hide the duplicate theme switch inside the mobile offcanvas menu. */
 .main-menu-theme-toggle { display: none !important; }
+
+
+/* Navbar icons use literal glyphs so they remain visible even if icon fonts fail. */
+.main-navbar-top .fa::before { content: none !important; }

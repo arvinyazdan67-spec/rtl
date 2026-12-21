@@ -51,7 +51,7 @@
                 name: "لپ تاپ ۱۵ اینچی ایسوس مدل Vivobook 15",
                 brand: "ایسوس",
                 price: 45000000,
-                image: "img/mahsolat.webp",
+                image: "mahsolat.webp",
                 qty: 1
             },
             {
@@ -59,7 +59,7 @@
                 name: "لپ تاپ ۱۳ اینچی اپل مدل MacBook Air M2",
                 brand: "اپل",
                 price: 68000000,
-                image: "img/mahsolat4.webp",
+                image: "mahsolat4.webp",
                 qty: 1
             }
         ];

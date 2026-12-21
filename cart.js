@@ -66,6 +66,21 @@
     }
 
     let items = readCart();
+
+    // مهاجرت فقط نمونه‌های قدیمی لپ‌تاپ؛ کالاهای واقعی کاربر دست‌نخورده می‌مانند.
+    if (Array.isArray(items)) {
+        items = items.map((item) => {
+            if (item.id === "sample-vivobook") {
+                return { ...item, id: "sample-tee", name: "تی‌شرت نخی مردانه مدل ساده", brand: "یلدا شاپ", image: "mahsolat2.webp" };
+            }
+            if (item.id === "sample-macbook") {
+                return { ...item, id: "sample-sneakers", name: "کتانی اسپرت مردانه مدل رانینگ", brand: "یلدا شاپ", image: "mahsolat1.webp" };
+            }
+            return item;
+        });
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); } catch (error) {}
+    }
+
     if (items === null) {
         items = sampleItems();
         try {

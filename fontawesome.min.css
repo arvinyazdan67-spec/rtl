@@ -1,1 +1,2 @@
-@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.1/css/all.min.css");
+/* The site uses Font Awesome 4 class names: .fa.fa-bars, .fa.fa-user, etc. */
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css");

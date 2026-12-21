@@ -121,7 +121,6 @@ function applyTheme(theme) {
     });
 }
 
-applyTheme(getCurrentTheme());
 themeToggles.forEach((toggle) => {
     toggle.addEventListener("click", (event) => {
         event.preventDefault();
@@ -139,8 +138,12 @@ try {
     savedTheme = null;
 }
 
-if (!savedTheme && window.matchMedia) {
-    const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+const systemTheme = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+applyTheme(savedTheme === "dark" || savedTheme === "light"
+    ? savedTheme
+    : (systemTheme && systemTheme.matches ? "dark" : "light"));
+
+if (!savedTheme && systemTheme) {
     const syncWithSystem = (event) => applyTheme(event.matches ? "dark" : "light");
 
     if (systemTheme.addEventListener) {

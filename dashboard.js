@@ -165,16 +165,15 @@ const markAllRead = document.getElementById("markAllRead");
 
 if (markAllRead) {
     markAllRead.addEventListener("click", () => {
-        document.querySelectorAll(".notif-item.is-unread").forEach((item) => {
+        document.querySelectorAll(".notif-item").forEach((item) => {
             item.classList.remove("is-unread");
+            item.setAttribute("aria-label", "اعلان خوانده شده");
         });
 
-        const badge = document.querySelector(".dash-badge");
-        if (badge) {
-            badge.remove();
-        }
-
+        document.querySelectorAll(".dash-badge").forEach((badge) => badge.remove());
         markAllRead.disabled = true;
         markAllRead.classList.add("is-disabled");
+        markAllRead.innerHTML = '<span class="fa fa-check-circle" aria-hidden="true"></span> همه اعلان‌ها خوانده شدند';
+        markAllRead.setAttribute("aria-live", "polite");
     });
 }

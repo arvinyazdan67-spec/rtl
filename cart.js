@@ -47,19 +47,19 @@
     function sampleItems() {
         return [
             {
-                id: "sample-vivobook",
-                name: "لپ تاپ ۱۵ اینچی ایسوس مدل Vivobook 15",
-                brand: "ایسوس",
+                id: "sample-tee",
+                name: "تی‌شرت نخی مردانه مدل ساده",
+                brand: "یلدا شاپ",
                 price: 45000000,
-                image: "mahsolat.webp",
+                image: "mahsolat2.webp",
                 qty: 1
             },
             {
-                id: "sample-macbook",
-                name: "لپ تاپ ۱۳ اینچی اپل مدل MacBook Air M2",
-                brand: "اپل",
+                id: "sample-sneakers",
+                name: "کتانی اسپرت مردانه مدل رانینگ",
+                brand: "یلدا شاپ",
                 price: 68000000,
-                image: "mahsolat4.webp",
+                image: "mahsolat1.webp",
                 qty: 1
             }
         ];

@@ -4985,3 +4985,20 @@ html[data-theme="dark"] .cart-nav-link:hover {
 html[data-theme="dark"] .search-discount {
     color: #101010;
 }
+
+/* Mobile dashboard and notification visibility fixes */
+@media (max-width: 767.98px) {
+  .dash-layout { grid-template-columns: minmax(0,1fr); padding-block: 18px 48px; }
+  .dash-sidebar { position: static; }
+  .dash-nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px; }
+  .dash-nav a { min-width: 0; font-size: .82rem; padding: 11px 9px; }
+  .dash-content { min-width: 0; padding: 16px; }
+  .dash-head { align-items: stretch; }
+  .dash-head > div { min-width: 0; }
+  #markAllRead { display: inline-flex !important; visibility: visible !important; opacity: 1 !important; width: 100%; min-height: 44px; margin-top: 8px; color: var(--accent-strong); border-color: var(--accent); background: var(--surface-2); }
+  .notif-item { gap: 10px; padding: 13px 11px; }
+  .notif-body p { overflow-wrap: anywhere; }
+}
+html[data-theme="dark"] #markAllRead { color: var(--accent-strong); background: var(--surface-2); }
+.cart-line-image img { width: 100%; height: 100%; object-fit: contain; }
+.cart-line-image img:not([src]), .cart-line-image img[src=""] { display: none; }

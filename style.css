@@ -5002,3 +5002,110 @@ html[data-theme="dark"] .search-discount {
 html[data-theme="dark"] #markAllRead { color: var(--accent-strong); background: var(--surface-2); }
 .cart-line-image img { width: 100%; height: 100%; object-fit: contain; }
 .cart-line-image img:not([src]), .cart-line-image img[src=""] { display: none; }
+
+
+/* Final responsive fixes: home carousel and account notifications */
+#carouselExampleControls {
+    width: 92%;
+    max-width: 1440px;
+    padding: 0;
+    margin-inline: auto;
+    aspect-ratio: 2.3 / 1;
+    overflow: hidden;
+    border-radius: 22px;
+}
+#carouselExampleControls .carousel-inner,
+#carouselExampleControls .carousel-item {
+    height: 100%;
+}
+#carouselExampleControls .carousel-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.dash-page,
+.dash-layout,
+.dash-content {
+    min-width: 0;
+    overflow: visible;
+}
+.dash-content {
+    min-height: 420px;
+}
+.notif-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    width: 100%;
+}
+.notif-item {
+    width: 100%;
+    min-width: 0;
+    color: var(--text);
+    background: var(--surface);
+}
+.notif-body,
+.notif-body h3,
+.notif-body p {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+.notif-body p {
+    color: var(--text-muted);
+    line-height: 1.9;
+}
+html[data-theme="dark"] .notif-item {
+    color: var(--text, #f5f5f5);
+    background: var(--surface, #202020);
+    border-color: var(--border, #444);
+}
+html[data-theme="dark"] .notif-item.is-unread {
+    background: var(--surface-2, #292929);
+    border-color: var(--accent, #c9a227);
+}
+html[data-theme="dark"] .notif-body p,
+html[data-theme="dark"] .notif-time {
+    color: var(--text-muted, #c4c4c4);
+}
+#markAllRead {
+    flex-shrink: 0;
+    white-space: normal;
+}
+@media (max-width: 767.98px) {
+    #carouselExampleControls {
+        width: calc(100% - 24px);
+        aspect-ratio: 1.8 / 1;
+        border-radius: 14px;
+        margin-top: 16px !important;
+    }
+    .dash-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+        padding-inline: 12px;
+    }
+    .dash-content {
+        padding: 14px;
+        min-height: 0;
+    }
+    .dash-head {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+    #markAllRead {
+        width: 100%;
+        min-height: 46px;
+        justify-content: center;
+    }
+    .notif-item {
+        padding: 12px 10px;
+        gap: 9px;
+    }
+    .notif-icon {
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
+    }
+}

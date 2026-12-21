@@ -5121,3 +5121,14 @@ html[data-theme="dark"] .notif-time {
 .address-picker-btn:hover{background:rgba(255,255,255,.12);}
 .main-menu-address.address-picker-btn{width:100%;color:var(--text);background:var(--surface-2);border:1px solid var(--border);}
 .address-picker-btn .selected-address-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:min(55vw,360px);}
+
+
+/* Shared theme control inside the mobile navigation */
+.main-menu-theme-toggle{
+    display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 0;padding:14px 16px;
+    border:1px solid var(--border);border-radius:14px;background:var(--surface-2);
+    color:var(--text);font:inherit;text-align:right;cursor:pointer;
+}
+.main-menu-theme-toggle .fa{font-size:18px;color:var(--primary);}
+.offer-heading-link{color:inherit;text-decoration:none;}
+.offer-heading-link:hover{color:var(--primary);}

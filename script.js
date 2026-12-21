@@ -100,8 +100,8 @@ if (mainMenu && typeof bootstrap !== "undefined") {
 
 // ---------- حالت شب و روز ----------
 
-const themeToggle = document.getElementById("themeToggle");
-const themeIcon = document.getElementById("themeIcon");
+const themeToggles = [document.getElementById("themeToggle"), document.getElementById("menuThemeToggle")].filter(Boolean);
+const themeIcons = [document.getElementById("themeIcon"), document.getElementById("menuThemeIcon")].filter(Boolean);
 
 function getCurrentTheme() {
     return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
@@ -109,36 +109,27 @@ function getCurrentTheme() {
 
 function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
-
-    if (themeIcon) {
-        themeIcon.classList.toggle("fa-moon", theme === "light");
-        themeIcon.classList.toggle("fa-sun", theme === "dark");
-    }
-
-    if (themeToggle) {
+    themeIcons.forEach((icon) => {
+        icon.classList.toggle("fa-moon", theme === "light");
+        icon.classList.toggle("fa-sun", theme === "dark");
+    });
+    themeToggles.forEach((toggle) => {
         const isDark = theme === "dark";
-        themeToggle.setAttribute("aria-label", isDark ? "فعال کردن حالت روز" : "فعال کردن حالت شب");
-        themeToggle.setAttribute("aria-pressed", String(isDark));
-        themeToggle.setAttribute("title", isDark ? "حالت روز" : "حالت شب");
-    }
-}
-
-if (themeToggle) {
-    applyTheme(getCurrentTheme());
-
-    themeToggle.addEventListener("click", (event) => {
-        event.preventDefault();
-
-        const nextTheme = getCurrentTheme() === "dark" ? "light" : "dark";
-        applyTheme(nextTheme);
-
-        try {
-            localStorage.setItem("yalda-theme", nextTheme);
-        } catch (error) {
-            // اگر مرورگر اجازه ذخیره نداشت، تم فقط در همین صفحه اعمال می‌شود
-        }
+        toggle.setAttribute("aria-label", isDark ? "فعال کردن حالت روز" : "فعال کردن حالت شب");
+        toggle.setAttribute("aria-pressed", String(isDark));
+        toggle.setAttribute("title", isDark ? "حالت روز" : "حالت شب");
     });
 }
+
+applyTheme(getCurrentTheme());
+themeToggles.forEach((toggle) => {
+    toggle.addEventListener("click", (event) => {
+        event.preventDefault();
+        const nextTheme = getCurrentTheme() === "dark" ? "light" : "dark";
+        applyTheme(nextTheme);
+        try { localStorage.setItem("yalda-theme", nextTheme); } catch (error) {}
+    });
+});
 
 // اگر کاربر هنوز تمی انتخاب نکرده باشد، با تغییر تم سیستم هماهنگ شو
 let savedTheme = null;

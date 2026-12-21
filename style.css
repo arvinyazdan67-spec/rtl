@@ -5132,3 +5132,7 @@ html[data-theme="dark"] .notif-time {
 .main-menu-theme-toggle .fa{font-size:18px;color:var(--primary);}
 .offer-heading-link{color:inherit;text-decoration:none;}
 .offer-heading-link:hover{color:var(--primary);}
+
+
+/* Safety override: hide the duplicate theme switch inside the mobile offcanvas menu. */
+.main-menu-theme-toggle { display: none !important; }

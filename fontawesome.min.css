@@ -1,4 +1,61 @@
-/* The site uses Font Awesome 4 class names. */
-@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css");
-/* Compatibility alias for the FA5 map-marker-alt name used in the HTML. */
-.fa-map-marker-alt:before { content: "\f041"; }
+/* Local, dependency-free icon fallback for Yalda Shop.
+   Uses Unicode symbols so icons render without loading a third-party font/CDN. */
+.fa,
+.fa-regular,
+.fa-solid {
+  display: inline-block;
+  font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "Arial Unicode MS", sans-serif !important;
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1;
+  speak: none;
+  -webkit-font-smoothing: antialiased;
+}
+.fa-bars::before { content: "☰"; }
+.fa-search::before { content: "⌕"; }
+.fa-user::before { content: "♙"; }
+.fa-moon::before { content: "☾"; }
+.fa-shopping-cart::before { content: "🛒"; }
+.fa-map-marker-alt::before { content: "●"; }
+.fa-home::before { content: "⌂"; }
+.fa-th-large::before { content: "▦"; }
+.fa-info-circle::before { content: "ⓘ"; }
+.fa-phone::before { content: "☎"; }
+.fa-question-circle::before { content: "ⓘ"; }
+.fa-bolt::before { content: "ϟ"; }
+.fa-chevron-left::before,
+.fa-angle-left::before { content: "‹"; }
+.fa-chevron-right::before { content: "›"; }
+.fa-arrow-left::before { content: "←"; }
+.fa-arrow-right::before { content: "→"; }
+.fa-star::before { content: "★"; }
+.fa-regular.fa-star::before,
+.fa-regular.fa-heart::before { content: "☆"; }
+.fa-heart::before { content: "♥"; }
+.fa-truck::before { content: "▰"; }
+.fa-shield-alt::before { content: "⬟"; }
+.fa-undo::before { content: "↶"; }
+.fa-headset::before { content: "☏"; }
+.fa-envelope::before { content: "✉"; }
+.fa-fire::before { content: "♨"; }
+.fa-tag::before,
+.fa-tags::before { content: "◇"; }
+.fa-plus::before { content: "+"; }
+.fa-box::before { content: "□"; }
+.fa-bell::before { content: "♢"; }
+.fa-sign-out-alt::before { content: "⇥"; }
+.fa-edit::before { content: "✎"; }
+.fa-trash::before,
+.fa-trash-alt::before { content: "⌫"; }
+.fa-briefcase::before { content: "▣"; }
+.fa-mobile-alt::before { content: "▯"; }
+.fa-check::before,
+.fa-check-circle::before { content: "✓"; }
+.fa-times::before { content: "×"; }
+.fa-exclamation-triangle::before { content: "⚠"; }
+.fa-barcode::before { content: "▥"; }
+.fa-credit-card::before { content: "▤"; }
+.fa-filter::before { content: "☷"; }
+.fa-money-bill::before { content: "▤"; }
+.fa-search-minus::before { content: "⌕−"; }
+.fa-leaf::before { content: "❧"; }

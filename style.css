@@ -7,7 +7,7 @@
 /* ------------------------------- Fonts ---------------------------------- */
 @font-face {
     font-family: "Morabba";
-    src: url("../fonts/Morabba-Medium.woff2") format("woff2");
+    src: url("Morabba-Medium.woff2") format("woff2");
     font-weight: 500 800;
     font-style: normal;
     font-display: swap;
@@ -15,7 +15,7 @@
 
 @font-face {
     font-family: "Dana FaNum";
-    src: url("../fonts/DanaFaNum-Regular.woff2") format("woff2");
+    src: url("DanaFaNum-Regular.woff2") format("woff2");
     font-weight: 400 700;
     font-style: normal;
     font-display: swap;

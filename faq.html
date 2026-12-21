@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>سوالات متداول | یلدا شاپ</title>
 <link rel="stylesheet" href="bootstrap.rtl.min.css">
-<link rel="stylesheet" href="style.css?v=20261221info">
+<link rel="stylesheet" href="style.css?v=20261221shared">
 <style>
 .info-wrap{max-width:1050px;margin:36px auto;padding:0 16px;min-height:55vh}
 .info-card{background:var(--surface,#fff);color:var(--text,#222);border:1px solid var(--border,#e5e5e5);border-radius:18px;padding:clamp(20px,4vw,36px);box-shadow:0 8px 28px rgba(0,0,0,.06)}
@@ -20,13 +20,217 @@
 </style>
 </head>
 <body>
-<nav class="info-nav"><a href="/index.html">صفحه اصلی</a><a href="/about.html">درباره ما</a><a href="/contact.html">تماس با ما</a><a href="/faq.html">سوالات متداول</a></nav>
+<div class="main-navbar">
+    <div class="container mt-2 main-navbar-top d-flex justify-content-between align-items-center">
+        <button class="main-menu-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-label="باز کردن منو">
+            <span class="fa fa-bars"></span>
+        </button>
+        <div class="main-navbar-top-right">
+            <form action="search.html" method="get">
+                <input type="text" name="q" placeholder="جستجو در یلدا شاپ ...">
+                <span class="fa fa-search"></span>
+            </form>
+        </div>
+        <div class="main-navbar-top-middle">
+            <h2 class="morabba-font">
+
+                <span class="morabba-font">یلدا شاپ</span>
+            </h2>
+            <p>
+                تجربه یک خرید با کیفیت
+            </p>
+        </div>
+        <div class="main-navbar-top-left">
+            <a href="login.html" class="account-login-link">
+                <span class="account-link-text">ورود یا ثبت نام</span>
+            </a>
+            <a href="#" id="themeToggle" class="theme-toggle" role="button" aria-label="فعال کردن حالت شب" aria-pressed="false" title="تغییر حالت شب و روز">
+                <span class="fa fa-moon" id="themeIcon"></span>
+            </a>
+            <a href="cart.html" class="cart-nav-link" title="سبد خرید">
+                <span class="fa fa-shopping-cart"></span>
+            </a>
+        </div>
+    </div>
+    <div class="container main-navbar-bottom menu-background-color
+d-none d-lg-flex justify-content-between align-items-center mt-2
+">
+        <div class="main-navbar-bottom-right">
+            <ul>
+                <li>
+                    <a href="/index.html">
+                        صفحه اصلی
+                    </a>
+                </li>
+                <li>
+                    <a href="categories.html">
+                        دسته بندی ها
+                    </a>
+                </li>
+                <li>
+                    <a href="/about.html">
+                       درباره ما
+                    </a>
+                </li>
+                <li>
+                    <a href="/contact.html">
+                       تماس با ما
+                    </a>
+                </li>
+                <li>
+                    <a href="/faq.html">
+                       سوالات متداول
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div class="main-navbar-bottom-left">
+            <button type="button" class="address-picker-btn text-white" data-bs-toggle="modal" data-bs-target="#addressModal"><span class="fa fa-map-marker-alt"></span><span class="selected-address-label">آدرس خود را انتخاب نمایید.</span></button>
+        </div>
+    </div>
+</div>
+
+<!-- منوی باز و بسته شو برای موبایل و تبلت -->
+<div class="offcanvas offcanvas-start main-menu-offcanvas" tabindex="-1" id="mainMenu" aria-labelledby="mainMenuLabel">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title morabba-font" id="mainMenuLabel">
+            <span>یلدا شاپ</span>
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="بستن منو"></button>
+    </div>
+    <div class="offcanvas-body">
+        <p class="main-menu-caption">منوی اصلی</p>
+        <ul class="main-menu-list">
+            <li>
+                <a href="/index.html" class="active">
+                    <span class="fa fa-home"></span>
+                    صفحه اصلی
+                </a>
+            </li>
+            <li>
+                <a href="categories.html">
+                    <span class="fa fa-th-large"></span>
+                    دسته بندی ها
+                </a>
+            </li>
+            <li>
+                <a href="/about.html">
+                    <span class="fa fa-info-circle"></span>
+                    درباره ما
+                </a>
+            </li>
+            <li>
+                <a href="/contact.html">
+                    <span class="fa fa-phone"></span>
+                    تماس با ما
+                </a>
+            </li>
+            <li>
+                <a href="/faq.html">
+                    <span class="fa fa-question-circle"></span>
+                    سوالات متداول
+                </a>
+            </li>
+        </ul>
+
+        <div class="main-menu-divider"></div>
+
+        <button type="button" class="main-menu-address address-picker-btn" data-bs-toggle="modal" data-bs-target="#addressModal"><span class="fa fa-map-marker-alt"></span><span class="selected-address-label">آدرس خود را انتخاب نمایید.</span></button>
+
+        <a href="login.html" class="main-menu-account">
+            <span>ورود یا ثبت نام</span>
+        </a>
+    </div>
+</div>
+
+
+
 <main class="info-wrap"><section class="info-card"><h1>سوالات متداول</h1>
 <h2>چطور محصول مورد نظرم را پیدا کنم؟</h2><p>از بخش دسته‌بندی‌ها یا جست‌وجوی سایت برای پیدا کردن محصول استفاده کنید.</p>
 <h2>چطور سفارش خود را پیگیری کنم؟</h2><p>از بخش «پیگیری سفارش» در حساب کاربری یا منوی فروشگاه استفاده کنید؛ در صورت در دسترس نبودن اطلاعات، با پشتیبانی تماس بگیرید.</p>
 <h2>آیا می‌توانم پیش از خرید درباره محصول سؤال بپرسم؟</h2><p>بله، پرسش خود را از طریق صفحه تماس با ما ارسال کنید.</p>
 <h2>شرایط ارسال و بازگشت کالا چیست؟</h2><p>شرایط دقیق ارسال، تعویض و بازگشت باید در زمان خرید و در صفحه مربوط به همان کالا بررسی شود.</p>
 <h2>اگر مشکلی در ثبت سفارش داشتم چه کار کنم؟</h2><p>از صفحه تماس با ما پیام بفرستید و در صورت امکان شماره سفارش را ذکر کنید.</p></section></main>
-<footer class="info-footer">© یلدا شاپ | <a href="/index.html">بازگشت به فروشگاه</a></footer>
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-top">
+            <div class="footer-col footer-about">
+                <h3 class="morabba-font footer-logo">
+                    <span>یلدا شاپ</span>
+                </h3>
+                <p>
+                    یلدا شاپ، تجربه‌ای متفاوت از خرید آنلاین لوازم دیجیتال و خانگی؛
+                    با ضمانت اصالت کالا، ارسال سریع و پشتیبانی واقعی.<br>یلدا شاپ، همدم شب‌های سردتان.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h4>دسترسی سریع</h4>
+                <ul class="footer-links">
+                    <li><a href="">صفحه اصلی</a></li>
+                    <li><a href="categories.html">دسته بندی ها</a></li>
+                    <li><a href="">جدیدترین محصولات</a></li>
+                    <li><a href="">مقالات</a></li>
+                    <li><a href="/about.html">درباره ما</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>خدمات مشتریان</h4>
+                <ul class="footer-links">
+                    <li><a href="">پیگیری سفارش</a></li>
+                    <li><a href="">رویه بازگشت کالا</a></li>
+                    <li><a href="">شرایط گارانتی</a></li>
+                    <li><a href="/faq.html">سوالات متداول</a></li>
+                    <li><a href="/contact.html">تماس با ما</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>تماس با ما</h4>
+                <ul class="footer-contact">
+                    <li>
+                        <span class="fa fa-map-marker-alt"></span>
+                        تهران، خیابان ولیعصر، پلاک ۱۲۳
+                    </li>
+                    <li>
+                        <span class="fa fa-phone"></span>
+                        <a href="tel:02112345678">۰۲۱-۱۲۳۴۵۶۷۸</a>
+                    </li>
+                    <li>
+                        <span class="fa fa-envelope"></span>
+                        <a href="mailto:info@shabyalda.ir">info@shabyalda.ir</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-trust">
+            <span class="footer-trust-title">نمادهای اعتماد</span>
+            <div class="footer-trust-logos">
+                <a href="" class="trust-item">
+                    <img src="symbol-1.png" alt="نماد اعتماد الکترونیکی">
+                    <span>نماد اعتماد الکترونیکی</span>
+                </a>
+                <a href="" class="trust-item">
+                    <img src="symbol-2.png" alt="نماد ساماندهی">
+                    <span>نماد ساماندهی</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© ۱۴۰۴ یلدا شاپ (SHAB YALDA) — تمامی حقوق مادی و معنوی محفوظ است.</p>
+            <p><span class=""></span>سازنده ARVIN</p>
+        </div>
+    </div>
+</footer>
+<div class="modal fade" id="addressModal" tabindex="-1" aria-labelledby="addressModalLabel" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content" dir="rtl"><div class="modal-header"><h5 class="modal-title" id="addressModalLabel">انتخاب آدرس</h5><button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="بستن"></button></div><div class="modal-body"><label for="yaldaAddressInput" class="form-label">آدرس تحویل سفارش</label><textarea id="yaldaAddressInput" class="form-control" rows="3" placeholder="استان، شهر، خیابان، پلاک و واحد"></textarea><small class="text-muted">آدرس انتخاب‌شده روی همین دستگاه ذخیره می‌شود.</small></div><div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">انصراف</button><button type="button" class="btn btn-primary" id="saveYaldaAddress">ذخیره آدرس</button></div></div></div></div>
+<script>
+(function(){var key="yalda-delivery-address";function refresh(){var value=localStorage.getItem(key)||"آدرس خود را انتخاب نمایید.";document.querySelectorAll(".selected-address-label").forEach(function(el){el.textContent=value;});var input=document.getElementById("yaldaAddressInput");if(input)input.value=localStorage.getItem(key)||"";}document.addEventListener("DOMContentLoaded",function(){refresh();var save=document.getElementById("saveYaldaAddress");if(save)save.addEventListener("click",function(){var input=document.getElementById("yaldaAddressInput");var value=input.value.trim();if(!value){input.focus();return;}localStorage.setItem(key,value);refresh();var modal=document.getElementById("addressModal");if(window.bootstrap&&modal)bootstrap.Modal.getOrCreateInstance(modal).hide();});});})();
+</script>
+<script src="/script.js?v=20261221shared"></script>
+<script src="/cart.js?v=20261221shared"></script>
+
 <script src="bootstrap.bundle.min.js"></script>
 </body></html>

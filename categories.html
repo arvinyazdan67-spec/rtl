@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>دسته‌بندی‌ها | شب یلدا</title>
+    <link rel="stylesheet" href="css/bootstrap.rtl.min.css">
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/fontawesome/fontawesome.min.css">
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem("yalda-theme");
+                var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                document.documentElement.setAttribute("data-theme", savedTheme || (prefersDark ? "dark" : "light"));
+            } catch (error) {
+                document.documentElement.setAttribute("data-theme", "light");
+            }
+        })();
+    </script>
+    <style>
+        .cat-breadcrumb{font-size:.85rem;margin:16px 4px;color:var(--text-muted)}
+        .cat-breadcrumb a{color:inherit}
+        .cat-breadcrumb a:hover{color:var(--accent)}
+
+        .cat-head{
+            background:linear-gradient(135deg,var(--accent-strong) 0%,var(--accent) 45%,var(--accent-soft) 100%);
+            border-radius:22px;padding:34px 28px;color:var(--surface);position:relative;overflow:hidden;
+        }
+        .cat-head::after{
+            content:"\f00a";font-family:"Font Awesome 5 Free";font-weight:900;
+            position:absolute;left:26px;top:10px;font-size:118px;opacity:.12;transform:rotate(-12deg);
+        }
+        .cat-head h1{font-size:1.85rem;margin:0 0 6px}
+        .cat-head p{margin:0;opacity:.92;font-size:.95rem;max-width:640px;line-height:1.9}
+        .cat-search{
+            position:relative;max-width:540px;margin-top:18px;display:flex;align-items:center;
+            background:var(--surface-2);border-radius:999px;padding:5px;box-shadow:0 10px 30px rgba(15,23,42,.18);
+        }
+        .cat-search input{flex:1;min-width:0;border:none;outline:none;background:transparent;padding:8px 16px;font-size:.9rem;color:var(--text)}
+        .cat-search input::placeholder{color:var(--text-muted)}
+        .cat-search button{
+            display:flex;align-items:center;gap:8px;border:none;border-radius:999px;
+            background:var(--surface);color:var(--text);padding:9px 20px;font-size:.85rem;cursor:pointer;transition:background .2s;
+        }
+        .cat-search button:hover{background:var(--accent)}
+
+        .cat-section-title{
+            display:flex;align-items:center;gap:10px;font-size:1.25rem;font-weight:700;margin:0 0 18px;
+        }
+        .cat-section-title::before{
+            content:"";width:5px;height:24px;border-radius:6px;background:var(--accent);display:inline-block;
+        }
+
+        .cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+        .cat-card{
+            position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;
+            background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px 16px 20px;
+            color:var(--text);box-shadow:var(--shadow);transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;
+        }
+        .cat-card:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 14px 30px var(--primary-soft);color:var(--text)}
+        .cat-icon{
+            width:98px;height:98px;border-radius:50%;background:var(--product-image-bg);
+            display:flex;align-items:center;justify-content:center;padding:14px;margin-bottom:6px;
+        }
+        .cat-icon img{width:100%;height:100%;object-fit:contain;transition:transform .35s ease}
+        .cat-card:hover .cat-icon img{transform:scale(1.08)}
+        .cat-card h3{font-size:1rem;font-weight:600;margin:0}
+        .cat-count{font-size:.78rem;color:var(--text-muted)}
+        .cat-arrow{
+            position:absolute;left:14px;bottom:14px;width:30px;height:30px;border-radius:10px;
+            display:flex;align-items:center;justify-content:center;background:var(--primary-soft);
+            color:var(--accent);font-size:.78rem;opacity:0;transform:translateX(6px);transition:opacity .25s ease,transform .25s ease;
+        }
+        .cat-card:hover .cat-arrow{opacity:1;transform:none}
+
+        .cat-features{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+        .cat-feature{
+            text-align:center;padding:18px 12px;border-radius:14px;border:1px dashed var(--border);
+            font-size:.88rem;color:var(--text);background:var(--surface);
+        }
+        .cat-feature span.fa{font-size:1.55rem;color:var(--accent);margin-bottom:8px;display:block}
+
+        @media (max-width:992px){
+            .cat-grid{grid-template-columns:repeat(3,1fr)}
+            .cat-head h1{font-size:1.6rem}
+        }
+        @media (max-width:768px){
+            .cat-grid{grid-template-columns:repeat(2,1fr)}
+            .cat-features{grid-template-columns:repeat(2,1fr)}
+            .cat-head{padding:26px 20px}
+            .cat-head::after{font-size:90px}
+        }
+        @media (max-width:420px){
+            .cat-grid{grid-template-columns:1fr}
+            .cat-icon{width:84px;height:84px}
+        }
+    </style>
+</head>
+<body>
+<div class="main-navbar">
+    <div class="container mt-2 main-navbar-top d-flex justify-content-between align-items-center">
+        <button class="main-menu-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-label="باز کردن منو">
+            <span class="fa fa-bars"></span>
+        </button>
+        <div class="main-navbar-top-right">
+            <form action="search.html" method="get">
+                <input type="text" name="q" placeholder="جستجو در شب یلدا ...">
+                <span class="fa fa-search"></span>
+            </form>
+        </div>
+        <div class="main-navbar-top-middle">
+            <h2 class="morabba-font"><span class="morabba-font">شب یلدا</span></h2>
+            <p>تجربه یک خرید با کیفیت</p>
+        </div>
+        <div class="main-navbar-top-left">
+            <a href="login.html">
+                <span class="fa fa-user"></span>
+                <span class="account-link-text d-none d-sm-inline">حساب کاربری</span>
+            </a>
+            <a href="#" id="themeToggle" class="theme-toggle" role="button" aria-label="فعال کردن حالت شب" aria-pressed="false" title="تغییر حالت شب و روز">
+                <span class="fa fa-moon" id="themeIcon"></span>
+            </a>
+            <a href="cart.html" class="cart-nav-link" title="سبد خرید"><span class="fa fa-shopping-cart"></span></a>
+        </div>
+    </div>
+    <div class="container main-navbar-bottom menu-background-color d-none d-lg-flex justify-content-between align-items-center mt-2">
+        <div class="main-navbar-bottom-right">
+            <ul>
+                <li><a href="index.html">صفحه اصلی</a></li>
+                <li><a href="categories.html" class="active">دسته‌بندی‌ها</a></li>
+                <li><a href="best-seller.html">پر‌فروش‌ترین‌ها</a></li>
+                <li><a href="specialoffers.html">تخفیف‌های ویژه</a></li>
+                <li><a href="">درباره ما</a></li>
+                <li><a href="">تماس با ما</a></li>
+            </ul>
+        </div>
+        <div class="main-navbar-bottom-left">
+            <p class="text-white">
+                <span class="fa fa-map-marker-alt text-white"></span>
+                آدرس خود را انتخاب نمایید.
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="offcanvas offcanvas-start main-menu-offcanvas" tabindex="-1" id="mainMenu" aria-labelledby="mainMenuLabel">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title morabba-font" id="mainMenuLabel"><span>شب یلدا</span></h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="بستن منو"></button>
+    </div>
+    <div class="offcanvas-body">
+        <p class="main-menu-caption">منوی اصلی</p>
+        <ul class="main-menu-list">
+            <li><a href="index.html"><span class="fa fa-home"></span>صفحه اصلی</a></li>
+            <li><a href="categories.html" class="active"><span class="fa fa-th-large"></span>دسته‌بندی‌ها</a></li>
+            <li><a href="best-seller.html"><span class="fa fa-fire"></span>پر‌فروش‌ترین‌ها</a></li>
+            <li><a href="specialoffers.html"><span class="fa fa-tag"></span>تخفیف‌های ویژه</a></li>
+            <li><a href=""><span class="fa fa-info-circle"></span>درباره ما</a></li>
+            <li><a href=""><span class="fa fa-phone"></span>تماس با ما</a></li>
+            <li><a href=""><span class="fa fa-question-circle"></span>سوالات متداول</a></li>
+        </ul>
+        <div class="main-menu-divider"></div>
+        <div class="main-menu-address">
+            <span class="fa fa-map-marker-alt"></span>
+            <span>آدرس خود را انتخاب نمایید.</span>
+        </div>
+        <a href="login.html" class="main-menu-account">
+            <span class="fa fa-user"></span>
+            <span>حساب کاربری</span>
+        </a>
+    </div>
+</div>
+
+<main class="container mt-4">
+    <nav class="cat-breadcrumb">
+        <a href="index.html">خانه</a> / <span>دسته‌بندی‌ها</span>
+    </nav>
+
+    <div class="cat-head">
+        <h1 class="morabba-font"><span class="fa fa-th-large"></span> دسته‌بندی‌های شب یلدا</h1>
+        <p>هر چیزی که دنبالش هستید، اینجا دسته‌بندی شده است؛ از لوازم دیجیتال و خانگی تا ابزار و لوازم تحریر.</p>
+        <form class="cat-search" action="search.html" method="get">
+            <input type="text" name="q" placeholder="در دسته‌بندی‌ها جستجو کنید ...">
+            <button type="submit"><span class="fa fa-search"></span> جستجو</button>
+        </form>
+    </div>
+
+    <section class="mt-5">
+        <h2 class="cat-section-title">همه دسته‌بندی‌ها</h2>
+        <div class="cat-grid">
+            <a href="search.html?cat=laptop" class="cat-card">
+                <span class="cat-icon"><img src="img/cateogires-8.png" alt="لپ‌تاپ و کامپیوتر"></span>
+                <h3>لپ‌تاپ و کامپیوتر</h3>
+                <span class="cat-count">۱۱۰ کالا</span>
+                <span class="cat-arrow fa fa-arrow-left"></span>
+            </a>
+            <a href="search.html?cat=mobile" class="cat-card">
+                <span class="cat-icon"><img src="img/categories-6.png" alt="موبایل و تبلت"></span>
+                <h3>موبایل و تبلت</h3>
+                <span class="cat-count">۹۸ کالا</span>
+                <span class="cat-arrow fa fa-arrow-left"></span>
+            </a>
+            <a href="search.html?cat=audio" class="cat-card">
+                <span class="cat-icon"><img src="img/categories-7.png" alt="صوتی و پوشیدنی"></span>
+                <h3>صوتی و پوشیدنی</h3>
+                <span class="cat-count">۷۴ کالا</span>
+                <span class="cat-arrow fa fa-arrow-left"></span>
+            </a>
+            <a href="search.html?cat=home" class="cat-card">
+                <span class="cat-icon"><img src="img/categories-1.png" alt="لوازم خانگی"></span>
+                <h3>لوازم خانگی</h3>
+                <span class="cat-count">۱۲۴ کالا</span>
+                <span class="cat-arrow fa fa-arrow-left"></span>
+            </a>
+            <a href="search.html?cat=beauty" class="cat-card">
+                <span class="cat-icon"><img src="img/categories-2.png" alt="آرایشی و بهداشتی"></span>
+                <h3>آرایشی و بهداشتی</h3>
+                <span class="cat-count">۸۶ کالا</span>
+                <span class="cat-arrow fa fa-arrow-left"></span>
+            </a>
+            <a href="search.html?cat=stationery" class="cat-card">
+                <span class="cat-icon"><img src="img/categories-3.png" alt="لوازم تحریر"></span>
+                <h3>لوازم تحریر</h3>
+                <span class="cat-count">۵۳ کالا</span>
+                <span class="cat-arrow fa fa-arrow-left"></span>
+            </a>
+            <a href="search.html?cat=tools" class="cat-card">
+                <span class="cat-icon"><img src="img/categories-5.png" alt="ابزار و تجهیزات"></span>
+                <h3>ابزار و تجهیزات</h3>
+                <span class="cat-count">۶۷ کالا</span>
+                <span class="cat-arrow fa fa-arrow-left"></span>
+            </a>
+            <a href="search.html?cat=gift" class="cat-card">
+                <span class="cat-icon"><img src="img/categories-4.png" alt="کارت هدیه"></span>
+                <h3>کارت هدیه</h3>
+                <span class="cat-count">۲۱ کالا</span>
+                <span class="cat-arrow fa fa-arrow-left"></span>
+            </a>
+        </div>
+    </section>
+
+    <section class="mt-5">
+        <h2 class="cat-section-title">مجموعه‌های پیشنهادی</h2>
+        <div class="promo-banners">
+            <a href="best-seller.html" class="promo-banner">
+                <img src="img/baner2.webp" alt="پیشنهاد ویژه شب یلدا">
+            </a>
+            <a href="specialoffers.html" class="promo-banner">
+                <img src="img/baner1.webp" alt="تخفیف‌های ویژه شب یلدا">
+            </a>
+        </div>
+    </section>
+
+    <section class="mt-5">
+        <h2 class="cat-section-title">برندهای معتبر</h2>
+        <div class="brands-wrapper">
+            <a href="search.html?brand=apple" class="brand-item"><img src="img/brand2.webp" alt="برند ۱"></a>
+            <a href="search.html?brand=samsung" class="brand-item"><img src="img/brand1.webp" alt="برند ۲"></a>
+            <a href="search.html?brand=sony" class="brand-item"><img src="img/brand.svg" alt="برند ۳"></a>
+            <a href="search.html?brand=asus" class="brand-item"><img src="img/brand3.svg" alt="برند ۴"></a>
+            <a href="search.html?brand=lg" class="brand-item"><img src="img/brand2.webp" alt="برند ۵"></a>
+            <a href="search.html?brand=lenovo" class="brand-item"><img src="img/brand1.webp" alt="برند ۶"></a>
+            <a href="search.html?brand=xiaomi" class="brand-item"><img src="img/brand.svg" alt="برند ۷"></a>
+        </div>
+    </section>
+
+    <div class="cat-features">
+        <div class="cat-feature"><span class="fa fa-truck"></span>ارسال سریع به سراسر کشور</div>
+        <div class="cat-feature"><span class="fa fa-shield-alt"></span>ضمانت اصالت کالا</div>
+        <div class="cat-feature"><span class="fa fa-undo"></span>۷ روز مهلت بازگشت</div>
+        <div class="cat-feature"><span class="fa fa-headset"></span>پشتیبانی ۲۴ ساعته</div>
+    </div>
+    <div style="height:30px"></div>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-top">
+            <div class="footer-col footer-about">
+                <h3 class="morabba-font footer-logo"><span>شب یلدا</span></h3>
+                <p>شب یلدا، تجربه‌ای متفاوت از خرید آنلاین لوازم دیجیتال و خانگی؛ با ضمانت اصالت کالا، ارسال سریع و پشتیبانی واقعی.<br>شب یلدا، همدم شب‌های سردتان.</p>
+            </div>
+            <div class="footer-col">
+                <h4>دسترسی سریع</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">صفحه اصلی</a></li>
+                    <li><a href="categories.html">دسته‌بندی‌ها</a></li>
+                    <li><a href="best-seller.html">پر‌فروش‌ترین‌ها</a></li>
+                    <li><a href="specialoffers.html">تخفیف‌های ویژه</a></li>
+                    <li><a href="">مقالات</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>خدمات مشتریان</h4>
+                <ul class="footer-links">
+                    <li><a href="tracking.html">پیگیری سفارش</a></li>
+                    <li><a href="">رویه بازگشت کالا</a></li>
+                    <li><a href="">شرایط گارانتی</a></li>
+                    <li><a href="">سوالات متداول</a></li>
+                    <li><a href="">تماس با ما</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>تماس با ما</h4>
+                <ul class="footer-contact">
+                    <li><span class="fa fa-map-marker-alt"></span>تهران، خیابان ولیعصر، پلاک ۱۲۳</li>
+                    <li><span class="fa fa-phone"></span><a href="tel:02112345678">۰۲۱-۱۲۳۴۵۶۷۸</a></li>
+                    <li><span class="fa fa-envelope"></span><a href="mailto:info@shabyalda.ir">info@shabyalda.ir</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-trust">
+            <span class="footer-trust-title">نمادهای اعتماد</span>
+            <div class="footer-trust-logos">
+                <a href="" class="trust-item"><img src="img/symbol-1.png" alt="نماد اعتماد الکترونیکی"><span>نماد اعتماد الکترونیکی</span></a>
+                <a href="" class="trust-item"><img src="img/symbol-2.png" alt="نماد ساماندهی"><span>نماد ساماندهی</span></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© ۱۴۰۴ شب یلدا (SHAB YALDA) — تمامی حقوق مادی و معنوی محفوظ است.</p>
+            <p>ساخته شده با <span class="fa fa-heart"></span> برای خرید بهتر</p>
+        </div>
+    </div>
+</footer>
+
+<script src="js/script.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

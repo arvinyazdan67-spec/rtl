@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>شب یلدا</title>
+    <link rel="stylesheet" href="css/bootstrap.rtl.min.css">
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/fontawesome/fontawesome.min.css">
+    <script>
+        // اعمال تم ذخیره‌شده قبل از رندر صفحه (جلوگیری از پرش رنگ)
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem("yalda-theme");
+                var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                document.documentElement.setAttribute("data-theme", savedTheme || (prefersDark ? "dark" : "light"));
+            } catch (error) {
+                document.documentElement.setAttribute("data-theme", "light");
+            }
+        })();
+    </script>
+</head>
+<body>
+<div class="main-navbar">
+    <div class="container mt-2 main-navbar-top d-flex justify-content-between align-items-center">
+        <button class="main-menu-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-label="باز کردن منو">
+            <span class="fa fa-bars"></span>
+        </button>
+        <div class="main-navbar-top-right">
+            <form action="search.html" method="get">
+                <input type="text" name="q" placeholder="جستجو در شب یلدا ...">
+                <span class="fa fa-search"></span>
+            </form>
+        </div>
+        <div class="main-navbar-top-middle">
+            <h2 class="morabba-font">
+
+                <span class="morabba-font">شب یلدا</span>
+            </h2>
+            <p>
+                تجربه یک خرید با کیفیت
+            </p>
+        </div>
+        <div class="main-navbar-top-left">
+            <a href="login.html">
+                <span class="fa fa-user"></span>
+                <span class="account-link-text d-none d-sm-inline">حساب کاربری</span>
+            </a>
+            <a href="#" id="themeToggle" class="theme-toggle" role="button" aria-label="فعال کردن حالت شب" aria-pressed="false" title="تغییر حالت شب و روز">
+                <span class="fa fa-moon" id="themeIcon"></span>
+            </a>
+            <a href="cart.html" class="cart-nav-link" title="سبد خرید">
+                <span class="fa fa-shopping-cart"></span>
+            </a>
+        </div>
+    </div>
+    <div class="container main-navbar-bottom menu-background-color
+d-none d-lg-flex justify-content-between align-items-center mt-2
+">
+        <div class="main-navbar-bottom-right">
+            <ul>
+                <li>
+                    <a href="">
+                        صفحه اصلی
+                    </a>
+                </li>
+                <li>
+                    <a href="categories.html">
+                        دسته بندی ها
+                    </a>
+                </li>
+                <li>
+                    <a href="">
+                       درباره ما
+                    </a>
+                </li>
+                <li>
+                    <a href="">
+                       تماس با ما
+                    </a>
+                </li>
+                <li>
+                    <a href="">
+                       سوالات متداول
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div class="main-navbar-bottom-left">
+            <p class="text-white">
+                <span class="fa fa-map-marker-alt text-white"></span>
+                آدرس خود را انتخاب نمایید.
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- منوی باز و بسته شو برای موبایل و تبلت -->
+<div class="offcanvas offcanvas-start main-menu-offcanvas" tabindex="-1" id="mainMenu" aria-labelledby="mainMenuLabel">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title morabba-font" id="mainMenuLabel">
+            <span>شب یلدا</span>
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="بستن منو"></button>
+    </div>
+    <div class="offcanvas-body">
+        <p class="main-menu-caption">منوی اصلی</p>
+        <ul class="main-menu-list">
+            <li>
+                <a href="" class="active">
+                    <span class="fa fa-home"></span>
+                    صفحه اصلی
+                </a>
+            </li>
+            <li>
+                <a href="categories.html">
+                    <span class="fa fa-th-large"></span>
+                    دسته بندی ها
+                </a>
+            </li>
+            <li>
+                <a href="">
+                    <span class="fa fa-info-circle"></span>
+                    درباره ما
+                </a>
+            </li>
+            <li>
+                <a href="">
+                    <span class="fa fa-phone"></span>
+                    تماس با ما
+                </a>
+            </li>
+            <li>
+                <a href="">
+                    <span class="fa fa-question-circle"></span>
+                    سوالات متداول
+                </a>
+            </li>
+        </ul>
+
+        <div class="main-menu-divider"></div>
+
+        <div class="main-menu-address">
+            <span class="fa fa-map-marker-alt"></span>
+            <span>آدرس خود را انتخاب نمایید.</span>
+        </div>
+
+        <a href="login.html" class="main-menu-account">
+            <span class="fa fa-user"></span>
+            <span>حساب کاربری</span>
+        </a>
+    </div>
+</div>
+
+
+<div id="carouselExampleControls" class="container  mt-4 carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <img src="img/baner.webp" class="d-block w-100" alt="...">
+        </div>
+        <div class="carousel-item">
+            <img src="img/baner2.webp" class="d-block w-100" alt="...">
+        </div>
+
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+    </button>
+</div>
+
+<h2 class="text-center mt-3 morabba-font">
+    دسته بندی های محبوب
+</h2>
+
+<section class="container mt-4">
+    <div class="categories-wrapper">
+        <a href="search.html" class="category-item">
+            <img src="img/categories-1.png" alt="لوازم خانگی">
+            <h3>لوازم خانگی</h3>
+        </a>
+        <a href="search.html" class="category-item">
+            <img src="img/categories-2.png" alt="آرایشی و بهداشتی">
+            <h3>آرایشی و بهداشتی</h3>
+        </a>
+        <a href="search.html" class="category-item">
+            <img src="img/categories-3.png" alt="لوازم تحریر">
+            <h3>لوازم تحریر</h3>
+        </a>
+        <a href="search.html" class="category-item">
+            <img src="img/categories-4.png" alt="کارت هدیه">
+            <h3>کارت هدیه</h3>
+        </a>
+        <a href="search.html" class="category-item">
+            <img src="img/categories-5.png" alt="ابزار و تجهیزات">
+            <h3>ابزار و تجهیزات</h3>
+        </a>
+        <a href="search.html" class="category-item">
+            <img src="img/categories-6.png" alt="موبایل و تبلت">
+            <h3>موبایل و تبلت</h3>
+        </a>
+        <a href="search.html" class="category-item">
+            <img src="img/categories-7.png" alt="صوتی و پوشیدنی">
+            <h3>صوتی و پوشیدنی</h3>
+        </a>
+    </div>
+</section>
+
+<section class="container mt-5">
+    <div class="amazing-offer">
+        <div class="amazing-offer-header">
+            <div class="amazing-offer-title">
+                <span class="fa fa-bolt"></span>
+                <h2 class="morabba-font">پیشنهاد شب یلدا</h2>
+            </div>
+            <div class="amazing-offer-timer">
+                <div class="timer-box">
+                    <span id="timer-hours">۰۰</span>
+                    <small>ساعت</small>
+                </div>
+                <span class="timer-separator">:</span>
+                <div class="timer-box">
+                    <span id="timer-minutes">۰۰</span>
+                    <small>دقیقه</small>
+                </div>
+                <span class="timer-separator">:</span>
+                <div class="timer-box">
+                    <span id="timer-seconds">۰۰</span>
+                    <small>ثانیه</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="amazing-offer-body">
+            <button class="offer-nav offer-nav-prev" id="offerPrev" type="button" aria-label="قبلی">
+                <span class="fa fa-chevron-right"></span>
+            </button>
+            <div class="amazing-offer-slider" id="amazingOfferSlider">
+                <div class="product-card">
+                    <div class="product-card-image">
+                        <span class="product-discount">۱۲٪</span>
+                        <img src="img/mahsolat4.webp" alt="مک بوک ایر">
+                    </div>
+                    <h3 class="product-title">لپ تاپ ۱۳ اینچی اپل مدل MacBook Air M2</h3>
+                    <div class="product-price">
+                        <span class="old-price">۶۸,۰۰۰,۰۰۰</span>
+                        <span class="new-price">۵۹,۹۰۰,۰۰۰ <small>تومان</small></span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-card-image">
+                        <span class="product-discount">۲۵٪</span>
+                        <img src="img/mahsolat5.webp" alt="ایسوس Vivobook">
+                    </div>
+                    <h3 class="product-title">لپ تاپ ۱۵ اینچی ایسوس مدل Vivobook 15</h3>
+                    <div class="product-price">
+                        <span class="old-price">۴۵,۰۰۰,۰۰۰</span>
+                        <span class="new-price">۳۳,۷۵۰,۰۰۰ <small>تومان</small></span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-card-image">
+                        <span class="product-discount">۱۵٪</span>
+                        <img src="img/mahsolat2.webp" alt="ایسوس TUF Gaming">
+                    </div>
+                    <h3 class="product-title">لپ تاپ گیمینگ ۱۵ اینچی ایسوس مدل TUF Gaming</h3>
+                    <div class="product-price">
+                        <span class="old-price">۸۲,۰۰۰,۰۰۰</span>
+                        <span class="new-price">۶۹,۷۰۰,۰۰۰ <small>تومان</small></span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-card-image">
+                        <span class="product-discount">۱۸٪</span>
+                        <img src="img/mahsolat1.webp" alt="مک بوک پرو">
+                    </div>
+                    <h3 class="product-title">لپ تاپ ۱۴ اینچی اپل مدل MacBook Pro M3</h3>
+                    <div class="product-price">
+                        <span class="old-price">۱۲۰,۰۰۰,۰۰۰</span>
+                        <span class="new-price">۹۹,۰۰۰,۰۰۰ <small>تومان</small></span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-card-image">
+                        <span class="product-discount">۲۰٪</span>
+                        <img src="img/mahsolat.webp" alt="ایسوس Zenbook">
+                    </div>
+                    <h3 class="product-title">لپ تاپ ۱۴ اینچی ایسوس مدل Zenbook 14</h3>
+                    <div class="product-price">
+                        <span class="old-price">۵۵,۰۰۰,۰۰۰</span>
+                        <span class="new-price">۴۴,۰۰۰,۰۰۰ <small>تومان</small></span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-card-image">
+                        <span class="product-discount">۱۵٪</span>
+                        <img src="img/mahsolat3.webp" alt="ایسوس TUF F15">
+                    </div>
+                    <h3 class="product-title">لپ تاپ گیمینگ ۱۵ اینچی ایسوس مدل TUF F15</h3>
+                    <div class="product-price">
+                        <span class="old-price">۹۰,۰۰۰,۰۰۰</span>
+                        <span class="new-price">۷۶,۵۰۰,۰۰۰ <small>تومان</small></span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-card-image">
+                        <span class="product-discount">۱۵٪</span>
+                        <img src="img/mahsolat4.webp" alt="مک بوک ایر">
+                    </div>
+                    <h3 class="product-title">لپ تاپ ۱۳ اینچی اپل مدل MacBook Air M1</h3>
+                    <div class="product-price">
+                        <span class="old-price">۷۵,۰۰۰,۰۰۰</span>
+                        <span class="new-price">۶۳,۷۵۰,۰۰۰ <small>تومان</small></span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-card-image">
+                        <span class="product-discount">۲۰٪</span>
+                        <img src="img/mahsolat5.webp" alt="ایسوس VivoBook Pro">
+                    </div>
+                    <h3 class="product-title">لپ تاپ ۱۶ اینچی ایسوس مدل VivoBook Pro</h3>
+                    <div class="product-price">
+                        <span class="old-price">۶۰,۰۰۰,۰۰۰</span>
+                        <span class="new-price">۴۸,۰۰۰,۰۰۰ <small>تومان</small></span>
+                    </div>
+                </div>
+            </div>
+            <button class="offer-nav offer-nav-next" id="offerNext" type="button" aria-label="بعدی">
+                <span class="fa fa-chevron-left"></span>
+            </button>
+        </div>
+    </div>
+</section>
+
+<section class="container mt-5">
+    <div class="newest-products">
+        <div class="newest-header">
+            <div class="newest-header-right">
+                <h2 class="morabba-font">جدیدترین محصولات</h2>
+                <p>تازه رسیده‌های شب یلدا</p>
+            </div>
+            <a href="search.html" class="newest-more">
+                مشاهده همه
+                <span class="fa fa-arrow-left"></span>
+            </a>
+        </div>
+
+        <div class="newest-grid">
+            <div class="newest-card">
+                <span class="newest-badge">جدید</span>
+                <div class="newest-card-image">
+                    <img src="img/mahsolat2.webp" alt="ایسوس Vivobook 15">
+                </div>
+                <div class="newest-card-body">
+                    <span class="newest-brand">ایسوس</span>
+                    <h3><a href="product.html" style="color:inherit">لپ تاپ ۱۵ اینچی ایسوس مدل Vivobook 15</a></h3>
+                    <div class="newest-rating">
+                        <span class="fa fa-star"></span>
+                        <span class="fa fa-star"></span>
+                        <span class="fa fa-star"></span>
+                        <span class="fa fa-star"></span>
+                        <span class="fa-regular fa-star"></span>
+                        <span class="rate-count">(۲۴)</span>
+                    </div>
+                    <div class="newest-price-row">
+                        <div class="newest-price">۴۵,۰۰۰,۰۰۰ <small>تومان</small></div>
+                        <button type="button" class="newest-cart" aria-label="افزودن به سبد خرید">
+                            <span class="fa fa-shopping-cart"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="newest-card">
+                <span class="newest-badge">جدید</span>
+                <div class="newest-card-image">
+                    <img src="img/mahsolat1.webp" alt="ایسوس TUF Gaming F15">
+                </div>
+                <div class="newest-card-body">
+                    <span class="newest-brand">ایسوس</span>
+                    <h3><a href="product.html" style="color:inherit">لپ تاپ گیمینگ ۱۵ اینچی ایسوس مدل TUF Gaming F15</a></h3>
+                    <div class="newest-rating">
+                        <span class="fa fa-star"></span>
+                        <span class="fa fa-star"></span>
+                        <span class="fa fa-star"></span>
+                        <span class="fa fa-star"></span>
+                        <span class="fa fa-star"></span>
+                        <span class="rate-count">(۳۸)</span>
+                    </div>
+                    <div class="newest-price-row">
+                        <div class="newest-price">۹۰,۰۰۰,۰۰۰ <small>تومان</small></div>
+                        <button type="button" class="newest-cart" aria-label="افزودن به سبد خرید">
+                            <span class="fa fa-shopping-cart"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="newest-card">
+                <span class="newest-badge">جدید</span>
+                <div class="newest-card-image">
+                    <img src="img/mahsolat.webp" alt="اپل MacBook Air M2">
+                </div>
+                <div class="newest-card-body">
+                    <span class="newest-brand">اپل</span>
+                    <h3><a href="product.html" style="color:inherit">لپ تاپ ۱۳ اینچی اپل مدل MacBook Air M2</a></h3>
+                    <div class="newest-rating">
+                        <span class="fa fa-star"></span>
+                        <span class="fa fa-star"></span>
+                        <span class="fa fa-star"></span>
+                        <span class="fa fa-star"></span>
+                        <span class="fa-regular fa-star"></span>
+                        <span class="rate-count">(۵۱)</span>
+                    </div>
+                    <div class="newest-price-row">
+                        <div class="newest-price">۶۸,۰۰۰,۰۰۰ <small>تومان</small></div>
+                        <button type="button" class="newest-cart" aria-label="افزودن به سبد خرید">
+                            <span class="fa fa-shopping-cart"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="newest-card">
+                <span class="newest-badge">جدید</span>
+                <div class="newest-card-image">
+                    <img src="img/mahsolat3.webp" alt="ایسوس Zenbook 14">
+                </div>
+                <div class="newest-card-body">
+                    <span class="newest-brand">ایسوس</span>
+                    <h3><a href="product.html" style="color:inherit">لپ تاپ ۱۴ اینچی ایسوس مدل Zenbook 14</a></h3>
+                    <div class="newest-rating">
+                        <span class="fa fa-star"></span>
+                        <span class="fa fa-star"></span>
+                        <span class="fa fa-star"></span>
+                        <span class="fa fa-star"></span>
+                        <span class="fa-regular fa-star"></span>
+                        <span class="rate-count">(۱۹)</span>
+                    </div>
+                    <div class="newest-price-row">
+                        <div class="newest-price">۵۵,۰۰۰,۰۰۰ <small>تومان</small></div>
+                        <button type="button" class="newest-cart" aria-label="افزودن به سبد خرید">
+                            <span class="fa fa-shopping-cart"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- بنرهای زیر بخش جدیدترین محصولات -->
+<section class="container mt-4">
+    <div class="promo-banners">
+        <a href="" class="promo-banner">
+            <img src="img/baner1.webp" alt="بنر پیشنهاد ویژه شب یلدا">
+        </a>
+        <a href="" class="promo-banner">
+            <img src="img/baner.webp" alt="بنر پیشنهاد ویژه شب یلدا">
+        </a>
+    </div>
+</section>
+
+<!-- برندها -->
+<section class="container mt-5">
+    <h2 class="text-center morabba-font">برندهای معتبر</h2>
+    <div class="brands-wrapper">
+        <a href="" class="brand-item">
+            <img src="img/brand3.svg" alt="برند ۱">
+        </a>
+        <a href="" class="brand-item">
+            <img src="img/brand2.webp" alt="برند ۲">
+        </a>
+        <a href="" class="brand-item">
+            <img src="img/brand1.webp" alt="برند ۳">
+        </a>
+        <a href="" class="brand-item">
+            <img src="img/brand.svg" alt="برند ۴">
+        </a>
+        <a href="" class="brand-item">
+            <img src="img/brand3.svg" alt="برند ۵">
+        </a>
+        <a href="" class="brand-item">
+            <img src="img/brand2.webp" alt="برند ۶">
+        </a>
+        <a href="" class="brand-item">
+            <img src="img/brand1.webp" alt="برند ۷">
+        </a>
+    </div>
+</section>
+
+<!-- مقالات -->
+<section class="container mt-5">
+    <div class="blog-header">
+        <div class="blog-header-right">
+            <h2 class="morabba-font">مقالات شب یلدا</h2>
+            <p>جدیدترین مطالب و راهنماهای خرید</p>
+        </div>
+        <a href="" class="blog-more">
+            مشاهده همه
+            <span class="fa fa-arrow-left"></span>
+        </a>
+    </div>
+
+    <div class="blog-grid">
+        <article class="blog-card">
+            <a href="" class="blog-card-image">
+                <img src="img/mahsolat2.webp" alt="راهنمای خرید لپ‌تاپ">
+            </a>
+            <div class="blog-card-body">
+                <div class="blog-meta">
+                    <span><span class="fa fa-calendar"></span> ۱۵ آذر ۱۴۰۴</span>
+                    <span><span class="fa fa-clock"></span> ۵ دقیقه</span>
+                </div>
+                <h3><a href="">راهنمای خرید لپ‌تاپ؛ چه مشخصاتی برای شما مناسب است؟</a></h3>
+                <p class="blog-excerpt">از پردازنده و حافظه تا صفحه‌نمایش و باتری؛ در این مقاله یاد می‌گیرید چطور با توجه به نیاز خود بهترین لپ‌تاپ را انتخاب کنید.</p>
+                <a href="" class="blog-read-more">
+                    ادامه مطلب
+                    <span class="fa fa-arrow-left"></span>
+                </a>
+            </div>
+        </article>
+
+        <article class="blog-card">
+            <a href="" class="blog-card-image">
+                <img src="img/mahsolat1.webp" alt="افزایش عمر باتری">
+            </a>
+            <div class="blog-card-body">
+                <div class="blog-meta">
+                    <span><span class="fa fa-calendar"></span> ۹ آذر ۱۴۰۴</span>
+                    <span><span class="fa fa-clock"></span> ۴ دقیقه</span>
+                </div>
+                <h3><a href="">۷ نکته برای افزایش عمر باتری گوشی و لپ‌تاپ</a></h3>
+                <p class="blog-excerpt">با چند عادت ساده می‌توانید سلامت باتری دستگاه‌های خود را حفظ کنید و سال‌ها بدون نگرانی از آن‌ها استفاده کنید.</p>
+                <a href="" class="blog-read-more">
+                    ادامه مطلب
+                    <span class="fa fa-arrow-left"></span>
+                </a>
+            </div>
+        </article>
+
+        <article class="blog-card">
+            <a href="" class="blog-card-image">
+                <img src="img/mahsolat.webp" alt="مقایسه هدفون‌های بی‌سیم">
+            </a>
+            <div class="blog-card-body">
+                <div class="blog-meta">
+                    <span><span class="fa fa-calendar"></span> ۳ آذر ۱۴۰۴</span>
+                    <span><span class="fa fa-clock"></span> ۶ دقیقه</span>
+                </div>
+                <h3><a href="">مقایسه هدفون‌های بی‌سیم؛ کدام مدل ارزش خرید دارد؟</a></h3>
+                <p class="blog-excerpt">کیفیت صدا، نویزکنسلینگ و عمر باتری سه معیار اصلی در خرید هدفون بی‌سیم هستند. با ما همراه باشید تا انتخاب بهتری داشته باشید.</p>
+                <a href="" class="blog-read-more">
+                    ادامه مطلب
+                    <span class="fa fa-arrow-left"></span>
+                </a>
+            </div>
+        </article>
+
+        <article class="blog-card">
+            <a href="" class="blog-card-image">
+                <img src="img/mahsolat3.webp" alt="انتخاب مانیتور مناسب">
+            </a>
+            <div class="blog-card-body">
+                <div class="blog-meta">
+                    <span><span class="fa fa-calendar"></span> ۲۶ آبان ۱۴۰۴</span>
+                    <span><span class="fa fa-clock"></span> ۷ دقیقه</span>
+                </div>
+                <h3><a href="">چطور بهترین مانیتور را برای کار و بازی انتخاب کنیم؟</a></h3>
+                <p class="blog-excerpt">اندازه، رزولوشن، نرخ نوسازی و پنل نمایشگر؛ این مقاله به شما کمک می‌کند مانیتور متناسب با نوع استفاده‌تان پیدا کنید.</p>
+                <a href="" class="blog-read-more">
+                    ادامه مطلب
+                    <span class="fa fa-arrow-left"></span>
+                </a>
+            </div>
+        </article>
+    </div>
+</section>
+
+<!-- فوتر -->
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-top">
+            <div class="footer-col footer-about">
+                <h3 class="morabba-font footer-logo">
+                    <span>شب یلدا</span>
+                </h3>
+                <p>
+                    شب یلدا، تجربه‌ای متفاوت از خرید آنلاین لوازم دیجیتال و خانگی؛
+                    با ضمانت اصالت کالا، ارسال سریع و پشتیبانی واقعی.<br>شب یلدا، همدم شب‌های سردتان.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h4>دسترسی سریع</h4>
+                <ul class="footer-links">
+                    <li><a href="">صفحه اصلی</a></li>
+                    <li><a href="categories.html">دسته بندی ها</a></li>
+                    <li><a href="">جدیدترین محصولات</a></li>
+                    <li><a href="">مقالات</a></li>
+                    <li><a href="">درباره ما</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>خدمات مشتریان</h4>
+                <ul class="footer-links">
+                    <li><a href="">پیگیری سفارش</a></li>
+                    <li><a href="">رویه بازگشت کالا</a></li>
+                    <li><a href="">شرایط گارانتی</a></li>
+                    <li><a href="">سوالات متداول</a></li>
+                    <li><a href="">تماس با ما</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>تماس با ما</h4>
+                <ul class="footer-contact">
+                    <li>
+                        <span class="fa fa-map-marker-alt"></span>
+                        تهران، خیابان ولیعصر، پلاک ۱۲۳
+                    </li>
+                    <li>
+                        <span class="fa fa-phone"></span>
+                        <a href="tel:02112345678">۰۲۱-۱۲۳۴۵۶۷۸</a>
+                    </li>
+                    <li>
+                        <span class="fa fa-envelope"></span>
+                        <a href="mailto:info@shabyalda.ir">info@shabyalda.ir</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-trust">
+            <span class="footer-trust-title">نمادهای اعتماد</span>
+            <div class="footer-trust-logos">
+                <a href="" class="trust-item">
+                    <img src="img/symbol-1.png" alt="نماد اعتماد الکترونیکی">
+                    <span>نماد اعتماد الکترونیکی</span>
+                </a>
+                <a href="" class="trust-item">
+                    <img src="img/symbol-2.png" alt="نماد ساماندهی">
+                    <span>نماد ساماندهی</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© ۱۴۰۴ شب یلدا (SHAB YALDA) — تمامی حقوق مادی و معنوی محفوظ است.</p>
+            <p><span class=""></span>سازنده ARVIN</p>
+        </div>
+    </div>
+</footer>
+
+<script src="js/script.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

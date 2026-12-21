@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>علاقه‌مندی‌ها | پنل کاربری شب یلدا</title>
+    <link rel="stylesheet" href="css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/fontawesome/fontawesome.min.css">
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem("yalda-theme");
+                var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                document.documentElement.setAttribute("data-theme", savedTheme || (prefersDark ? "dark" : "light"));
+            } catch (error) {
+                document.documentElement.setAttribute("data-theme", "light");
+            }
+        })();
+    </script>
+</head>
+<body class="auth-page dash-page">
+
+<header class="auth-header">
+    <div class="container auth-header-inner">
+        <a href="index.html" class="auth-logo morabba-font">
+            <span>شب یلدا</span>
+        </a>
+        <div class="auth-header-actions">
+            <a href="index.html" class="auth-back">
+                <span class="fa fa-arrow-right"></span>
+                بازگشت به فروشگاه
+            </a>
+            <button type="button" id="themeToggle" class="auth-theme-toggle" aria-label="فعال کردن حالت شب" aria-pressed="false" title="حالت شب">
+                <span class="fa fa-moon" id="themeIcon"></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main class="container dash-layout">
+    <aside class="dash-sidebar">
+        <div class="dash-user">
+            <div class="dash-avatar"><span class="fa fa-user"></span></div>
+            <div>
+                <h3>سارا محمدی</h3>
+                <p>۰۹۱۲۳۴۵۶۷۸۹</p>
+            </div>
+        </div>
+        <nav class="dash-nav">
+            <a href="profile.html"><span class="fa fa-user"></span> مشخصات کاربر</a>
+            <a href="orders.html"><span class="fa fa-box"></span> سفارشات من</a>
+            <a href="favorites.html" class="active"><span class="fa fa-heart"></span> علاقه‌مندی‌ها</a>
+            <a href="addresses.html"><span class="fa fa-map-marker-alt"></span> آدرس‌های من</a>
+            <a href="tracking.html"><span class="fa fa-truck"></span> پیگیری سفارش</a>
+            <a href="notifications.html"><span class="fa fa-bell"></span> اعلانات <span class="dash-badge">۳</span></a>
+            <a href="login.html" class="dash-logout"><span class="fa fa-sign-out-alt"></span> خروج از حساب</a>
+        </nav>
+    </aside>
+
+    <section class="dash-content">
+        <div class="dash-head">
+            <div>
+                <h1>علاقه‌مندی‌های من</h1>
+                <p>محصولاتی که ذخیره کرده‌اید، اینجا نمایش داده می‌شوند.</p>
+            </div>
+        </div>
+
+        <div class="fav-grid">
+            <article class="fav-card">
+                <div class="fav-image">
+                    <img src="img/mahsolat2.webp" alt="لپ تاپ ایسوس Vivobook 15">
+                </div>
+                <div class="fav-body">
+                    <h3>لپ تاپ ۱۵ اینچی ایسوس مدل Vivobook 15</h3>
+                    <div class="fav-price">۴۵,۰۰۰,۰۰۰ <small>تومان</small></div>
+                    <div class="fav-actions">
+                        <button type="button" class="dash-btn dash-btn-sm">افزودن به سبد</button>
+                        <a href="index.html" class="dash-btn dash-btn-outline dash-btn-sm">مشاهده</a>
+                    </div>
+                </div>
+                <button type="button" class="fav-remove" aria-label="حذف از علاقه‌مندی‌ها" title="حذف از علاقه‌مندی‌ها">
+                    <span class="fa fa-heart"></span>
+                </button>
+            </article>
+
+            <article class="fav-card">
+                <div class="fav-image">
+                    <img src="img/mahsolat1.webp" alt="لپ تاپ اپل MacBook Air M2">
+                </div>
+                <div class="fav-body">
+                    <h3>لپ تاپ ۱۳ اینچی اپل مدل MacBook Air M2</h3>
+                    <div class="fav-price">۵۹,۹۰۰,۰۰۰ <small>تومان</small></div>
+                    <div class="fav-actions">
+                        <button type="button" class="dash-btn dash-btn-sm">افزودن به سبد</button>
+                        <a href="index.html" class="dash-btn dash-btn-outline dash-btn-sm">مشاهده</a>
+                    </div>
+                </div>
+                <button type="button" class="fav-remove" aria-label="حذف از علاقه‌مندی‌ها" title="حذف از علاقه‌مندی‌ها">
+                    <span class="fa fa-heart"></span>
+                </button>
+            </article>
+
+            <article class="fav-card">
+                <div class="fav-image">
+                    <img src="img/mahsolat.webp" alt="لپ تاپ ایسوس TUF Gaming">
+                </div>
+                <div class="fav-body">
+                    <h3>لپ تاپ گیمینگ ۱۵ اینچی ایسوس مدل TUF Gaming</h3>
+                    <div class="fav-price">۶۹,۷۰۰,۰۰۰ <small>تومان</small></div>
+                    <div class="fav-actions">
+                        <button type="button" class="dash-btn dash-btn-sm">افزودن به سبد</button>
+                        <a href="index.html" class="dash-btn dash-btn-outline dash-btn-sm">مشاهده</a>
+                    </div>
+                </div>
+                <button type="button" class="fav-remove" aria-label="حذف از علاقه‌مندی‌ها" title="حذف از علاقه‌مندی‌ها">
+                    <span class="fa fa-heart"></span>
+                </button>
+            </article>
+
+            <article class="fav-card">
+                <div class="fav-image">
+                    <img src="img/mahsolat3.webp" alt="لپ تاپ ایسوس Zenbook 14">
+                </div>
+                <div class="fav-body">
+                    <h3>لپ تاپ ۱۴ اینچی ایسوس مدل Zenbook 14</h3>
+                    <div class="fav-price">۵۵,۰۰۰,۰۰۰ <small>تومان</small></div>
+                    <div class="fav-actions">
+                        <button type="button" class="dash-btn dash-btn-sm">افزودن به سبد</button>
+                        <a href="index.html" class="dash-btn dash-btn-outline dash-btn-sm">مشاهده</a>
+                    </div>
+                </div>
+                <button type="button" class="fav-remove" aria-label="حذف از علاقه‌مندی‌ها" title="حذف از علاقه‌مندی‌ها">
+                    <span class="fa fa-heart"></span>
+                </button>
+            </article>
+        </div>
+    </section>
+</main>
+
+<script src="js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+<script src="js/dashboard.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

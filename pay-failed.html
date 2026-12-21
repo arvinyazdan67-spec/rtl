@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>شب یلدا | پرداخت ناموفق</title>
+    <link rel="stylesheet" href="css/bootstrap.rtl.min.css">
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/fontawesome/fontawesome.min.css">
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem("yalda-theme");
+                var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                document.documentElement.setAttribute("data-theme", savedTheme || (prefersDark ? "dark" : "light"));
+            } catch (error) {
+                document.documentElement.setAttribute("data-theme", "light");
+            }
+        })();
+    </script>
+    <style>
+        .payment-wrap{max-width:640px;margin:0 auto;padding:2rem 1rem 3.5rem}
+        .checkout-steps{display:flex;align-items:center;justify-content:center;gap:.5rem;margin:1.5rem 0 0;font-size:.85rem;color:var(--text-muted)}
+        .checkout-steps .step{display:flex;align-items:center;gap:.4rem}
+        .checkout-steps .dot{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--surface-2);color:var(--text-muted);font-size:.8rem}
+        .checkout-steps .step.done .dot{background:var(--accent);color:var(--surface)}
+        .checkout-steps .step.current{color:var(--accent-strong);font-weight:700}
+        .checkout-steps .step.current .dot{background:var(--accent-strong);color:var(--surface)}
+        .checkout-steps .line{width:30px;height:2px;background:var(--surface-2);border-radius:2px}
+        .payment-card{background:var(--surface-2);border:1px solid var(--border);border-radius:24px;padding:2.5rem 1.5rem;text-align:center;box-shadow:0 15px 50px rgba(0,0,0,.07);margin-top:1.5rem}
+        .result-icon{width:100px;height:100px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:44px;margin:0 auto 1.2rem;animation:pop .5s ease}
+        .result-icon.fail{background:var(--accent-soft);color:var(--accent-strong);border:5px solid var(--border)}
+        @keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+        .payment-card h1{font-size:1.5rem;margin-bottom:.5rem}
+        .payment-card .desc{color:var(--text-muted);margin-bottom:1.5rem;line-height:1.9}
+        .fail-alert{background:var(--accent-soft);border:1px solid var(--border);color:var(--accent-strong);border-radius:12px;font-size:.9rem;padding:.7rem 1rem;margin-bottom:1.2rem;line-height:1.8}
+        .result-details{background:var(--surface-2);border:1px dashed var(--border);border-radius:16px;padding:1rem 1.2rem;text-align:right;margin-bottom:1.5rem}
+        .result-details .row-item{display:flex;justify-content:space-between;align-items:center;padding:.6rem 0;border-bottom:1px solid var(--border);font-size:.92rem}
+        .result-details .row-item:last-child{border-bottom:0}
+        .result-details .row-item span{color:var(--text-muted)}
+        .result-details .row-item strong{font-weight:700}
+        .result-details .row-item strong.red{color:var(--accent-strong)}
+        .reasons{text-align:right;font-size:.88rem;color:var(--text-muted);background:var(--surface-2);border-radius:12px;padding:0 0 1rem;line-height:2}
+        .reasons li{list-style:none}
+        .reasons li i{color:var(--accent);margin-left:.4rem}
+        .payment-actions{display:flex;flex-direction:column;gap:.7rem}
+        @media(min-width:576px){.payment-actions{flex-direction:row;justify-content:center}}
+        .payment-actions .btn{border-radius:12px;padding:.7rem 1.5rem;font-size:.95rem}
+        .payment-help{margin-top:1.2rem;font-size:.85rem;color:var(--text-muted)}
+        .payment-help a{color:var(--accent);text-decoration:none}
+        [data-theme="dark"] .payment-card{background:var(--surface-2);border-color:var(--border);color:var(--text);box-shadow:0 15px 50px rgba(0,0,0,.4)}
+        [data-theme="dark"] .payment-card .desc,[data-theme="dark"] .reasons{color:var(--text-muted)}
+        [data-theme="dark"] .result-details{background:var(--surface);border-color:var(--border)}
+        [data-theme="dark"] .result-details .row-item{border-color:var(--border)}
+        [data-theme="dark"] .result-details .row-item span{color:var(--text-muted)}
+        [data-theme="dark"] .fail-alert{background:var(--primary-soft);border-color:var(--primary-soft);color:var(--accent-soft)}
+        [data-theme="dark"] .reasons{background:transparent}
+    </style>
+</head>
+<body>
+<div class="main-navbar">
+    <div class="container mt-2 main-navbar-top d-flex justify-content-between align-items-center">
+        <button class="main-menu-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-label="باز کردن منو"><span class="fa fa-bars"></span></button>
+        <div class="main-navbar-top-right"><form action=""><input type="text" placeholder="جستجو ..."><span class="fa fa-search"></span></form></div>
+        <div class="main-navbar-top-middle"><h2 class="morabba-font"><span class="morabba-font">شب یلدا</span></h2><p>تجربه یک خرید با کیفیت</p></div>
+        <div class="main-navbar-top-left"><a href="login.html"><span class="fa fa-user"></span><span class="account-link-text d-none d-sm-inline">حساب کاربری</span></a><a href="#" id="themeToggle" class="theme-toggle" role="button" aria-label="فعال کردن حالت شب" aria-pressed="false" title="تغییر حالت شب و روز"><span class="fa fa-moon" id="themeIcon"></span></a><a href="cart.html" class="cart-nav-link" title="سبد خرید"><span class="fa fa-shopping-cart"></span></a></div>
+    </div>
+    <div class="container main-navbar-bottom menu-background-color d-none d-lg-flex justify-content-between align-items-center mt-2">
+        <div class="main-navbar-bottom-right"><ul><li><a href="index.html">صفحه اصلی</a></li><li><a href="">دسته بندی ها</a></li><li><a href="">درباره ما</a></li><li><a href="">تماس با ما</a></li><li><a href="">سوالات متداول</a></li></ul></div>
+        <div class="main-navbar-bottom-left"><p class="text-white"><span class="fa fa-map-marker-alt text-white"></span>آدرس خود را انتخاب نمایید.</p></div>
+    </div>
+</div>
+<div class="offcanvas offcanvas-start main-menu-offcanvas" tabindex="-1" id="mainMenu" aria-labelledby="mainMenuLabel">
+    <div class="offcanvas-header"><h5 class="offcanvas-title morabba-font" id="mainMenuLabel"><span>شب یلدا</span></h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="بستن منو"></button></div>
+    <div class="offcanvas-body"><p class="main-menu-caption">منوی اصلی</p>
+        <ul class="main-menu-list"><li><a href="index.html"><span class="fa fa-home"></span>صفحه اصلی</a></li><li><a href=""><span class="fa fa-th-large"></span>دسته بندی ها</a></li><li><a href=""><span class="fa fa-info-circle"></span>درباره ما</a></li><li><a href=""><span class="fa fa-phone"></span>تماس با ما</a></li><li><a href=""><span class="fa fa-question-circle"></span>سوالات متداول</a></li></ul>
+        <div class="main-menu-divider"></div>
+        <div class="main-menu-address"><span class="fa fa-map-marker-alt"></span><span>آدرس خود را انتخاب نمایید.</span></div>
+        <a href="login.html" class="main-menu-account"><span class="fa fa-user"></span><span>حساب کاربری</span></a>
+    </div>
+</div>
+<main class="container">
+    <div class="payment-wrap">
+        <div class="checkout-steps">
+            <div class="step done"><span class="dot"><span class="fa fa-check"></span></span> سبد خرید</div><div class="line"></div>
+            <div class="step done"><span class="dot"><span class="fa fa-check"></span></span> اطلاعات</div><div class="line"></div>
+            <div class="step current"><span class="dot"><span class="fa fa-times"></span></span> پرداخت</div><div class="line"></div>
+            <div class="step"><span class="dot">4</span> تایید نهایی</div>
+        </div>
+        <div class="payment-card">
+            <div class="result-icon fail"><span class="fa fa-times"></span></div>
+            <h1 class="morabba-font">پرداخت انجام نشد!</h1>
+            <p class="desc">مشکلی در پرداخت پیش آمد و سفارشت ثبت نشد.<br>نگران نباش، مبلغی از حسابت کم نشده است.</p>
+            <div class="fail-alert"><span class="fa fa-exclamation-triangle"></span> خطای درگاه: تراکنش توسط کاربر لغو شد یا رمز دوم اشتباه وارد شد. (کد خطا: -110)</div>
+            <div class="result-details">
+                <div class="row-item"><span>شماره سفارش</span><strong>MS-458920</strong></div>
+                <div class="row-item"><span>مبلغ قابل پرداخت</span><strong class="red">۴۴٬۰۰۰٬۰۰۰ تومان</strong></div>
+                <div class="row-item"><span>وضعیت سفارش</span><strong>در انتظار پرداخت</strong></div>
+                <div class="row-item"><span>مهلت پرداخت مجدد</span><strong>تا ۲ ساعت آینده</strong></div>
+            </div>
+            <ul class="reasons">
+                <li><i class="fa fa-info-circle"></i> موجودی کارتت را بررسی کن و سقف تراکنش روزانه را در نظر بگیر.</li>
+                <li><i class="fa fa-info-circle"></i> از اتصال اینترنت مطمئن شو و VPN را خاموش کن.</li>
+                <li><i class="fa fa-info-circle"></i> اگر پول کم شده، حداکثر تا ۷۲ ساعت آینده برمی‌گردد.</li>
+            </ul>
+            <div class="payment-actions">
+                <a href="" class="btn btn-danger">تلاش مجدد برای پرداخت</a>
+                <a href="" class="btn btn-outline-secondary">بازگشت به سبد خرید</a>
+            </div>
+            <p class="payment-help">مشکل برطرف نشد؟ با <a href="tel:02112345678">پشتیبانی ۰۲۱-۱۲۳۴۵۶۷۸</a> تماس بگیر.</p>
+        </div>
+    </div>
+</main>
+<footer class="site-footer">
+    <div class="container"><div class="footer-top">
+        <div class="footer-col footer-about"><h3 class="morabba-font footer-logo"><span>شب یلدا</span></h3><p>شب یلدا، تجربه‌ای متفاوت از خرید آنلاین لوازم دیجیتال و خانگی؛ با ضمانت اصالت کالا، ارسال سریع و پشتیبانی واقعی.<br>شب یلدا، همدم شب‌های سردتان.</p>
+            </div>
+        <div class="footer-col"><h4>دسترسی سریع</h4><ul class="footer-links"><li><a href="index.html">صفحه اصلی</a></li><li><a href="">دسته بندی ها</a></li><li><a href="">جدیدترین محصولات</a></li><li><a href="">مقالات</a></li><li><a href="">درباره ما</a></li></ul></div>
+        <div class="footer-col"><h4>خدمات مشتریان</h4><ul class="footer-links"><li><a href="">پیگیری سفارش</a></li><li><a href="">رویه بازگشت کالا</a></li><li><a href="">شرایط گارانتی</a></li><li><a href="">سوالات متداول</a></li><li><a href="">تماس با ما</a></li></ul></div>
+        <div class="footer-col"><h4>تماس با ما</h4><ul class="footer-contact"><li><span class="fa fa-map-marker-alt"></span>تهران، خیابان ولیعصر، پلاک ۱۲۳</li><li><span class="fa fa-phone"></span><a href="tel:02112345678">۰۲۱-۱۲۳۴۵۶۷۸</a></li><li><span class="fa fa-envelope"></span><a href="mailto:info@shabyalda.ir">info@shabyalda.ir</a></li></ul></div>
+    </div>
+        <div class="footer-trust"><span class="footer-trust-title">نمادهای اعتماد</span><div class="footer-trust-logos"><a href="" class="trust-item"><img src="img/symbol-1.png" alt="نماد اعتماد الکترونیکی"><span>نماد اعتماد الکترونیکی</span></a><a href="" class="trust-item"><img src="img/symbol-2.png" alt="نماد ساماندهی"><span>نماد ساماندهی</span></a></div></div>
+        <div class="footer-bottom"><p>© ۱۴۰۴ شب یلدا (SHAB YALDA) — تمامی حقوق مادی و معنوی محفوظ است.</p><p>ساخته شده با <span class="fa fa-heart"></span> برای خرید بهتر</p></div></div>
+</footer>
+<script src="js/script.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

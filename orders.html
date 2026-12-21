@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>سفارشات من | پنل کاربری شب یلدا</title>
+    <link rel="stylesheet" href="css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/fontawesome/fontawesome.min.css">
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem("yalda-theme");
+                var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                document.documentElement.setAttribute("data-theme", savedTheme || (prefersDark ? "dark" : "light"));
+            } catch (error) {
+                document.documentElement.setAttribute("data-theme", "light");
+            }
+        })();
+    </script>
+</head>
+<body class="auth-page dash-page">
+
+<header class="auth-header">
+    <div class="container auth-header-inner">
+        <a href="index.html" class="auth-logo morabba-font">
+            <span>شب یلدا</span>
+        </a>
+        <div class="auth-header-actions">
+            <a href="index.html" class="auth-back">
+                <span class="fa fa-arrow-right"></span>
+                بازگشت به فروشگاه
+            </a>
+            <button type="button" id="themeToggle" class="auth-theme-toggle" aria-label="فعال کردن حالت شب" aria-pressed="false" title="حالت شب">
+                <span class="fa fa-moon" id="themeIcon"></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main class="container dash-layout">
+    <aside class="dash-sidebar">
+        <div class="dash-user">
+            <div class="dash-avatar"><span class="fa fa-user"></span></div>
+            <div>
+                <h3>سارا محمدی</h3>
+                <p>۰۹۱۲۳۴۵۶۷۸۹</p>
+            </div>
+        </div>
+        <nav class="dash-nav">
+            <a href="profile.html"><span class="fa fa-user"></span> مشخصات کاربر</a>
+            <a href="orders.html" class="active"><span class="fa fa-box"></span> سفارشات من</a>
+            <a href="favorites.html"><span class="fa fa-heart"></span> علاقه‌مندی‌ها</a>
+            <a href="addresses.html"><span class="fa fa-map-marker-alt"></span> آدرس‌های من</a>
+            <a href="tracking.html"><span class="fa fa-truck"></span> پیگیری سفارش</a>
+            <a href="notifications.html"><span class="fa fa-bell"></span> اعلانات <span class="dash-badge">۳</span></a>
+            <a href="login.html" class="dash-logout"><span class="fa fa-sign-out-alt"></span> خروج از حساب</a>
+        </nav>
+    </aside>
+
+    <section class="dash-content">
+        <div class="dash-head">
+            <div>
+                <h1>سفارشات من</h1>
+                <p>وضعیت تمام سفارش‌های خود را از اینجا پیگیری کنید.</p>
+            </div>
+        </div>
+
+        <div class="order-filters">
+            <button type="button" class="order-filter active" data-order-filter="all">همه</button>
+            <button type="button" class="order-filter" data-order-filter="processing">در حال پردازش</button>
+            <button type="button" class="order-filter" data-order-filter="shipped">ارسال شده</button>
+            <button type="button" class="order-filter" data-order-filter="delivered">تحویل شده</button>
+        </div>
+
+        <div class="order-list">
+            <article class="order-card" data-status="processing">
+                <div class="order-card-head">
+                    <div>
+                        <div class="order-number">سفارش MS-1404-1258</div>
+                        <div class="order-date">ثبت شده در ۱۴ آذر ۱۴۰۴</div>
+                    </div>
+                    <span class="order-status status-processing">در حال پردازش</span>
+                </div>
+                <div class="order-card-body">
+                    <div class="order-products">
+                        <img src="img/mahsolat4.webp" alt="لپ تاپ ایسوس Vivobook 15">
+                        <img src="img/mahsolat5.webp" alt="لپ تاپ اپل MacBook Air M2">
+                    </div>
+                    <div class="order-total">
+                        مبلغ کل
+                        <b>۱۱۳,۶۵۰,۰۰۰ تومان</b>
+                    </div>
+                    <div class="order-actions">
+                        <button type="button" class="dash-btn dash-btn-outline dash-btn-sm">جزئیات سفارش</button>
+                        <a href="tracking.html" class="dash-btn dash-btn-sm">پیگیری سفارش</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="order-card" data-status="shipped">
+                <div class="order-card-head">
+                    <div>
+                        <div class="order-number">سفارش MS-1404-1174</div>
+                        <div class="order-date">ثبت شده در ۸ آذر ۱۴۰۴</div>
+                    </div>
+                    <span class="order-status status-shipped">ارسال شده</span>
+                </div>
+                <div class="order-card-body">
+                    <div class="order-products">
+                        <img src="img/mahsolat2.webp" alt="لپ تاپ ایسوس TUF Gaming">
+                    </div>
+                    <div class="order-total">
+                        مبلغ کل
+                        <b>۶۹,۷۰۰,۰۰۰ تومان</b>
+                    </div>
+                    <div class="order-actions">
+                        <button type="button" class="dash-btn dash-btn-outline dash-btn-sm">جزئیات سفارش</button>
+                        <a href="tracking.html" class="dash-btn dash-btn-sm">پیگیری سفارش</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="order-card" data-status="delivered">
+                <div class="order-card-head">
+                    <div>
+                        <div class="order-number">سفارش MS-1404-1093</div>
+                        <div class="order-date">ثبت شده در ۲ آذر ۱۴۰۴</div>
+                    </div>
+                    <span class="order-status status-delivered">تحویل شده</span>
+                </div>
+                <div class="order-card-body">
+                    <div class="order-products">
+                        <img src="img/mahsolat1.webp" alt="لپ تاپ ایسوس Vivobook 15">
+                        <img src="img/mahsolat.webp" alt="لپ تاپ اپل MacBook Air M2">
+                        <img src="img/mahsolat3.webp" alt="لپ تاپ ایسوس TUF Gaming">
+                    </div>
+                    <div class="order-total">
+                        مبلغ کل
+                        <b>۱۲۴,۰۰۰,۰۰۰ تومان</b>
+                    </div>
+                    <div class="order-actions">
+                        <button type="button" class="dash-btn dash-btn-outline dash-btn-sm">جزئیات سفارش</button>
+                        <a href="tracking.html" class="dash-btn dash-btn-sm">پیگیری سفارش</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+</main>
+
+<script src="js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+<script src="js/dashboard.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

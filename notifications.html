@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>اعلانات | پنل کاربری شب یلدا</title>
+    <link rel="stylesheet" href="css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/fontawesome/fontawesome.min.css">
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem("yalda-theme");
+                var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                document.documentElement.setAttribute("data-theme", savedTheme || (prefersDark ? "dark" : "light"));
+            } catch (error) {
+                document.documentElement.setAttribute("data-theme", "light");
+            }
+        })();
+    </script>
+</head>
+<body class="auth-page dash-page">
+
+<header class="auth-header">
+    <div class="container auth-header-inner">
+        <a href="index.html" class="auth-logo morabba-font">
+            <span>شب یلدا</span>
+        </a>
+        <div class="auth-header-actions">
+            <a href="index.html" class="auth-back">
+                <span class="fa fa-arrow-right"></span>
+                بازگشت به فروشگاه
+            </a>
+            <button type="button" id="themeToggle" class="auth-theme-toggle" aria-label="فعال کردن حالت شب" aria-pressed="false" title="حالت شب">
+                <span class="fa fa-moon" id="themeIcon"></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main class="container dash-layout">
+    <aside class="dash-sidebar">
+        <div class="dash-user">
+            <div class="dash-avatar"><span class="fa fa-user"></span></div>
+            <div>
+                <h3>سارا محمدی</h3>
+                <p>۰۹۱۲۳۴۵۶۷۸۹</p>
+            </div>
+        </div>
+        <nav class="dash-nav">
+            <a href="profile.html"><span class="fa fa-user"></span> مشخصات کاربر</a>
+            <a href="orders.html"><span class="fa fa-box"></span> سفارشات من</a>
+            <a href="favorites.html"><span class="fa fa-heart"></span> علاقه‌مندی‌ها</a>
+            <a href="addresses.html"><span class="fa fa-map-marker-alt"></span> آدرس‌های من</a>
+            <a href="tracking.html"><span class="fa fa-truck"></span> پیگیری سفارش</a>
+            <a href="notifications.html" class="active"><span class="fa fa-bell"></span> اعلانات <span class="dash-badge">۳</span></a>
+            <a href="login.html" class="dash-logout"><span class="fa fa-sign-out-alt"></span> خروج از حساب</a>
+        </nav>
+    </aside>
+
+    <section class="dash-content">
+        <div class="dash-head">
+            <div>
+                <h1>اعلانات</h1>
+                <p>آخرین پیام‌ها و اطلاع‌رسانی‌های حساب شما.</p>
+            </div>
+            <button type="button" class="dash-btn dash-btn-outline" id="markAllRead">
+                <span class="fa fa-check-circle"></span>
+                خواندن همه
+            </button>
+        </div>
+
+        <div class="notif-list">
+            <article class="notif-item is-unread">
+                <span class="notif-icon"><span class="fa fa-truck"></span></span>
+                <div class="notif-body">
+                    <h3>سفارش شما ارسال شد</h3>
+                    <p>سفارش MS-1404-1174 تحویل شرکت پست شد و در راه است. می‌توانید مسیر ارسال را پیگیری کنید.</p>
+                    <span class="notif-time">۲ ساعت پیش</span>
+                </div>
+                <span class="notif-dot"></span>
+            </article>
+
+            <article class="notif-item is-unread">
+                <span class="notif-icon"><span class="fa fa-bolt"></span></span>
+                <div class="notif-body">
+                    <h3>تخفیف ویژه روی لپ‌تاپ‌ها</h3>
+                    <p>تا پایان هفته روی محصولات منتخب تا ۲۵٪ تخفیف اعمال شده است. فرصت را از دست ندهید.</p>
+                    <span class="notif-time">۵ ساعت پیش</span>
+                </div>
+                <span class="notif-dot"></span>
+            </article>
+
+            <article class="notif-item">
+                <span class="notif-icon"><span class="fa fa-box"></span></span>
+                <div class="notif-body">
+                    <h3>سفارش شما در حال پردازش است</h3>
+                    <p>سفارش MS-1404-1258 ثبت شد و برای آماده‌سازی به انبار ارسال شده است.</p>
+                    <span class="notif-time">دیروز</span>
+                </div>
+                <span class="notif-dot"></span>
+            </article>
+
+            <article class="notif-item is-unread">
+                <span class="notif-icon"><span class="fa fa-heart"></span></span>
+                <div class="notif-body">
+                    <h3>محصولات جدید به علاقه‌مندی‌ها اضافه شد</h3>
+                    <p>محصولات تازه‌ای در دسته لپ‌تاپ و لوازم جانبی اضافه شده که ممکن است دوستشان داشته باشید.</p>
+                    <span class="notif-time">۲ روز پیش</span>
+                </div>
+                <span class="notif-dot"></span>
+            </article>
+
+            <article class="notif-item">
+                <span class="notif-icon"><span class="fa fa-user"></span></span>
+                <div class="notif-body">
+                    <h3>به شب یلدا خوش آمدید</h3>
+                    <p>حساب کاربری شما با موفقیت ساخته شد. از خرید خود لذت ببرید.</p>
+                    <span class="notif-time">۱ هفته پیش</span>
+                </div>
+                <span class="notif-dot"></span>
+            </article>
+        </div>
+    </section>
+</main>
+
+<script src="js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+<script src="js/dashboard.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

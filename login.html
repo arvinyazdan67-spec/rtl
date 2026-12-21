@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ورود / ثبت نام | شب یلدا</title>
+    <link rel="stylesheet" href="css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/fontawesome/fontawesome.min.css">
+    <script>
+        // اعمال تم ذخیره‌شده قبل از رندر صفحه (جلوگیری از پرش رنگ)
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem("yalda-theme");
+                var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                document.documentElement.setAttribute("data-theme", savedTheme || (prefersDark ? "dark" : "light"));
+            } catch (error) {
+                document.documentElement.setAttribute("data-theme", "light");
+            }
+        })();
+    </script>
+</head>
+<body class="auth-page">
+
+<header class="auth-header">
+    <div class="container auth-header-inner">
+        <a href="index.html" class="auth-logo morabba-font">
+            <span>شب یلدا</span>
+        </a>
+        <div class="auth-header-actions">
+            <a href="index.html" class="auth-back">
+                <span class="fa fa-arrow-right"></span>
+                بازگشت به فروشگاه
+            </a>
+            <button type="button" id="themeToggle" class="auth-theme-toggle" aria-label="فعال کردن حالت شب" aria-pressed="false" title="حالت شب">
+                <span class="fa fa-moon" id="themeIcon"></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main class="auth-main container">
+    <div class="auth-card">
+        <div class="auth-form-side">
+
+            <!-- مرحله ۱: شماره موبایل -->
+            <div class="auth-step" id="phoneStep">
+                <h1 class="auth-title">ورود / ثبت نام</h1>
+                <p class="auth-subtitle">
+                    شماره موبایل خود را وارد کنید تا کد تایید ۶ رقمی برای شما ارسال شود.
+                </p>
+
+                <form id="phoneForm" novalidate>
+                    <label for="phoneInput" class="auth-label">شماره موبایل</label>
+                    <div class="auth-input-group">
+                        <span class="fa fa-mobile-alt"></span>
+                        <input
+                            type="tel"
+                            id="phoneInput"
+                            inputmode="numeric"
+                            autocomplete="tel"
+                            maxlength="13"
+                            placeholder="۰۹۱۲۳۴۵۶۷۸۹"
+                        >
+                    </div>
+                    <p class="auth-error" id="phoneError" aria-live="polite"></p>
+
+                    <button type="submit" class="auth-submit">
+                        دریافت کد تایید
+                    </button>
+                </form>
+
+                <p class="auth-terms">
+                    با ورود یا ثبت‌نام،
+                    <a href="">قوانین و مقررات</a>
+                    شب یلدا را می‌پذیرم.
+                </p>
+            </div>
+
+            <!-- مرحله ۲: کد تایید -->
+            <div class="auth-step d-none" id="otpStep">
+                <button type="button" class="auth-step-back" id="backToPhone">
+                    <span class="fa fa-arrow-right"></span>
+                    تغییر شماره
+                </button>
+
+                <h1 class="auth-title">کد تایید را وارد کنید</h1>
+                <p class="auth-subtitle">
+                    کد ۶ رقمی ارسال شده به
+                    <strong class="auth-phone-display" id="phoneDisplay"></strong>
+                    را وارد کنید.
+                </p>
+
+                <form id="otpForm" novalidate>
+                    <div class="otp-inputs" id="otpInputs" dir="ltr">
+                        <input type="text" class="otp-input" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="رقم ۱">
+                        <input type="text" class="otp-input" inputmode="numeric" maxlength="1" aria-label="رقم ۲">
+                        <input type="text" class="otp-input" inputmode="numeric" maxlength="1" aria-label="رقم ۳">
+                        <input type="text" class="otp-input" inputmode="numeric" maxlength="1" aria-label="رقم ۴">
+                        <input type="text" class="otp-input" inputmode="numeric" maxlength="1" aria-label="رقم ۵">
+                        <input type="text" class="otp-input" inputmode="numeric" maxlength="1" aria-label="رقم ۶">
+                    </div>
+                    <p class="auth-error" id="otpError" aria-live="polite"></p>
+
+                    <button type="submit" class="auth-submit">
+                        تایید و ورود
+                    </button>
+                </form>
+
+                <div class="auth-resend">
+                    <span class="auth-resend-text" id="resendText">
+                        ارسال مجدد کد تا
+                        <b id="resendTimer">۰۲:۰۰</b>
+                    </span>
+                    <button type="button" class="auth-resend-btn d-none" id="resendBtn">
+                        ارسال مجدد کد
+                    </button>
+                </div>
+
+                <p class="auth-demo-code">
+                    کد آزمایشی این صفحه:
+                    <strong id="demoCode">۱۲۳۴۵۶</strong>
+                </p>
+            </div>
+
+            <!-- مرحله ۳: ورود موفق -->
+            <div class="auth-step d-none" id="successStep">
+                <div class="auth-success-icon">
+                    <span class="fa fa-check"></span>
+                </div>
+                <h1 class="auth-title">خوش آمدید!</h1>
+                <p class="auth-subtitle">
+                    ورود شما با موفقیت انجام شد. حالا می‌توانید خرید خود را شروع کنید.
+                </p>
+                <a href="profile.html" class="auth-submit auth-submit-link">
+                    ورود به پنل کاربری
+                </a>
+                <a href="index.html" class="auth-back-link">
+                    بازگشت به فروشگاه
+                </a>
+            </div>
+
+        </div>
+
+        <div class="auth-promo-side">
+            <img src="img/mahsolat2.webp" alt="شب یلدا؛ تجربه یک خرید با کیفیت" class="auth-promo-image">
+        </div>
+    </div>
+</main>
+
+<script src="js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+<script src="js/login.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

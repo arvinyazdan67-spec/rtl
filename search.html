@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>جستجو | شب یلدا</title>
+    <link rel="stylesheet" href="css/bootstrap.rtl.min.css">
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/fontawesome/fontawesome.min.css">
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem("yalda-theme");
+                var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                document.documentElement.setAttribute("data-theme", savedTheme || (prefersDark ? "dark" : "light"));
+            } catch (error) {
+                document.documentElement.setAttribute("data-theme", "light");
+            }
+        })();
+    </script>
+    <style>
+        .search-breadcrumb{font-size:.85rem;margin:16px 4px;color:var(--text-muted)}
+        .search-breadcrumb a{color:inherit}
+        .search-breadcrumb a:hover{color:var(--accent)}
+
+        .search-head{
+            background:linear-gradient(135deg,var(--accent-strong) 0%,var(--accent) 45%,var(--accent-soft) 100%);
+            border-radius:22px;padding:30px 28px;color:var(--surface);position:relative;overflow:hidden;
+        }
+        .search-head::after{
+            content:"\f002";font-family:"Font Awesome 5 Free";font-weight:900;
+            position:absolute;left:26px;top:12px;font-size:108px;opacity:.12;transform:rotate(-14deg);
+        }
+        .search-head h1{font-size:1.7rem;margin:0 0 6px}
+        .search-head p{margin:0;opacity:.9;font-size:.92rem}
+        .search-form{
+            position:relative;display:flex;align-items:center;gap:6px;max-width:680px;margin-top:18px;
+            background:var(--surface-2);border-radius:999px;padding:5px;box-shadow:0 10px 30px rgba(15,23,42,.18);
+        }
+        .search-form input{
+            flex:1;min-width:0;border:none;outline:none;background:transparent;
+            padding:8px 16px;font-size:.9rem;color:var(--text);
+        }
+        .search-form input::placeholder{color:var(--text-muted)}
+        .search-form button{
+            display:flex;align-items:center;gap:8px;border:none;border-radius:999px;
+            background:var(--surface);color:var(--text);padding:9px 20px;font-size:.85rem;cursor:pointer;transition:background .2s;
+        }
+        .search-form button:hover{background:var(--accent)}
+        .search-suggest{margin-top:10px;font-size:.82rem;opacity:.95;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+        .search-suggest a{color:var(--text);background:rgba(245, 240, 229, .16);border:1px solid rgba(245, 240, 229, .28);border-radius:999px;padding:3px 12px;transition:background .2s}
+        .search-suggest a:hover{background:rgba(245, 240, 229, .3)}
+
+        .filter-card{
+            background:var(--surface);border:1px solid var(--border);border-radius:16px;
+            padding:16px;margin-bottom:14px;box-shadow:var(--shadow);
+        }
+        .filter-card h3{
+            font-size:.98rem;font-weight:700;margin:0 0 12px;padding-bottom:10px;
+            border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;
+        }
+        .filter-card h3 span.fa{color:var(--accent);font-size:.9rem}
+        .filter-option{
+            display:flex;align-items:center;gap:9px;font-size:.87rem;color:var(--text);
+            padding:6px 2px;cursor:pointer;border-radius:8px;
+        }
+        .filter-option:hover{color:var(--accent)}
+        .filter-option input{width:16px;height:16px;accent-color:var(--accent);cursor:pointer;flex:0 0 auto}
+        .filter-option .opt-count{margin-right:auto;font-size:.76rem;color:var(--text-muted)}
+
+        .price-range{width:100%;accent-color:var(--accent);cursor:pointer;margin:4px 0 10px}
+        .price-range-labels{display:flex;justify-content:space-between;font-size:.78rem;color:var(--text-muted)}
+        .price-range-labels b{color:var(--text);font-weight:700}
+
+        .filter-reset{
+            width:100%;border:1px solid var(--border);background:transparent;color:var(--text);
+            border-radius:12px;padding:10px;font-size:.85rem;cursor:pointer;transition:.2s;
+        }
+        .filter-reset:hover{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+
+        .results-toolbar{
+            display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+            background:var(--surface);border:1px solid var(--border);border-radius:14px;
+            padding:12px 16px;box-shadow:var(--shadow);
+        }
+        .results-count{font-size:.88rem;color:var(--text-muted)}
+        .results-count b{color:var(--text);font-size:1rem}
+        .results-toolbar .sort-wrap{display:flex;align-items:center;gap:8px;font-size:.85rem}
+        .sort-select{
+            border-radius:10px;padding:7px 12px;border:1px solid var(--border);
+            font-size:.85rem;background:var(--surface);color:var(--text);cursor:pointer;
+        }
+
+        .search-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+        .search-grid .newest-card-image{height:180px}
+        .search-card-link{display:block;color:inherit}
+        .search-card-link:hover{color:inherit}
+        .search-card-title a{color:var(--text);display:block}
+        .search-card-title a:hover{color:var(--accent)}
+        .search-discount{
+            position:absolute;top:14px;left:14px;z-index:2;background:var(--accent-strong);color:var(--surface);
+            font-size:11px;padding:3px 10px;border-radius:50px;font-weight:700;
+        }
+        .search-empty{
+            display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+            text-align:center;padding:60px 20px;background:var(--surface);border:1px dashed var(--border);
+            border-radius:18px;color:var(--text-muted);
+        }
+        .search-empty[hidden]{display:none}
+        .search-empty span.fa{font-size:3rem;color:var(--accent-soft)}
+        .search-empty h3{color:var(--text);font-size:1.1rem;margin:0}
+        .search-empty button{
+            border:none;background:var(--accent);color:var(--surface);border-radius:999px;padding:9px 22px;
+            font-size:.85rem;cursor:pointer;margin-top:4px;
+        }
+
+        .search-pagination{display:flex;justify-content:center;gap:8px;margin-top:28px}
+        .search-pagination a{
+            width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+            border:1px solid var(--border);color:var(--text);background:var(--surface);transition:.2s;
+        }
+        .search-pagination a:hover{border-color:var(--accent);color:var(--accent)}
+        .search-pagination a.active{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+
+        .search-features{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:32px}
+        .search-feature{
+            text-align:center;padding:18px 12px;border-radius:14px;border:1px dashed var(--border);
+            font-size:.86rem;color:var(--text);background:var(--surface);
+        }
+        .search-feature span.fa{font-size:1.5rem;color:var(--accent);margin-bottom:8px;display:block}
+
+        @media (max-width:1199.98px){
+            .search-grid{grid-template-columns:repeat(2,1fr)}
+        }
+        @media (max-width:991.98px){
+            .search-sidebar{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:8px}
+            .search-sidebar .filter-card{margin-bottom:0}
+            .search-sidebar .filter-reset{grid-column:1 / -1}
+            .search-head h1{font-size:1.45rem}
+        }
+        @media (max-width:575.98px){
+            .search-sidebar{grid-template-columns:1fr}
+            .search-grid{grid-template-columns:1fr}
+            .search-features{grid-template-columns:repeat(2,1fr)}
+            .search-head{padding:24px 18px}
+            .search-head::after{font-size:80px}
+            .search-form button{padding:9px 14px}
+        }
+    </style>
+</head>
+<body>
+<div class="main-navbar">
+    <div class="container mt-2 main-navbar-top d-flex justify-content-between align-items-center">
+        <button class="main-menu-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-label="باز کردن منو">
+            <span class="fa fa-bars"></span>
+        </button>
+        <div class="main-navbar-top-right">
+            <form action="search.html" method="get">
+                <input type="text" name="q" placeholder="جستجو در شب یلدا ...">
+                <span class="fa fa-search"></span>
+            </form>
+        </div>
+        <div class="main-navbar-top-middle">
+            <h2 class="morabba-font"><span class="morabba-font">شب یلدا</span></h2>
+            <p>تجربه یک خرید با کیفیت</p>
+        </div>
+        <div class="main-navbar-top-left">
+            <a href="login.html">
+                <span class="fa fa-user"></span>
+                <span class="account-link-text d-none d-sm-inline">حساب کاربری</span>
+            </a>
+            <a href="#" id="themeToggle" class="theme-toggle" role="button" aria-label="فعال کردن حالت شب" aria-pressed="false" title="تغییر حالت شب و روز">
+                <span class="fa fa-moon" id="themeIcon"></span>
+            </a>
+            <a href="cart.html" class="cart-nav-link" title="سبد خرید"><span class="fa fa-shopping-cart"></span></a>
+        </div>
+    </div>
+    <div class="container main-navbar-bottom menu-background-color d-none d-lg-flex justify-content-between align-items-center mt-2">
+        <div class="main-navbar-bottom-right">
+            <ul>
+                <li><a href="index.html">صفحه اصلی</a></li>
+                <li><a href="categories.html">دسته‌بندی‌ها</a></li>
+                <li><a href="best-seller.html">پر‌فروش‌ترین‌ها</a></li>
+                <li><a href="specialoffers.html">تخفیف‌های ویژه</a></li>
+                <li><a href="">درباره ما</a></li>
+                <li><a href="">تماس با ما</a></li>
+            </ul>
+        </div>
+        <div class="main-navbar-bottom-left">
+            <p class="text-white">
+                <span class="fa fa-map-marker-alt text-white"></span>
+                آدرس خود را انتخاب نمایید.
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="offcanvas offcanvas-start main-menu-offcanvas" tabindex="-1" id="mainMenu" aria-labelledby="mainMenuLabel">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title morabba-font" id="mainMenuLabel"><span>شب یلدا</span></h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="بستن منو"></button>
+    </div>
+    <div class="offcanvas-body">
+        <p class="main-menu-caption">منوی اصلی</p>
+        <ul class="main-menu-list">
+            <li><a href="index.html"><span class="fa fa-home"></span>صفحه اصلی</a></li>
+            <li><a href="categories.html"><span class="fa fa-th-large"></span>دسته‌بندی‌ها</a></li>
+            <li><a href="best-seller.html"><span class="fa fa-fire"></span>پر‌فروش‌ترین‌ها</a></li>
+            <li><a href="specialoffers.html"><span class="fa fa-tag"></span>تخفیف‌های ویژه</a></li>
+            <li><a href=""><span class="fa fa-info-circle"></span>درباره ما</a></li>
+            <li><a href=""><span class="fa fa-phone"></span>تماس با ما</a></li>
+            <li><a href=""><span class="fa fa-question-circle"></span>سوالات متداول</a></li>
+        </ul>
+        <div class="main-menu-divider"></div>
+        <div class="main-menu-address">
+            <span class="fa fa-map-marker-alt"></span>
+            <span>آدرس خود را انتخاب نمایید.</span>
+        </div>
+        <a href="login.html" class="main-menu-account">
+            <span class="fa fa-user"></span>
+            <span>حساب کاربری</span>
+        </a>
+    </div>
+</div>
+
+<main class="container mt-4">
+    <nav class="search-breadcrumb">
+        <a href="index.html">خانه</a> / <span>جستجو</span>
+    </nav>
+
+    <div class="search-head">
+        <h1 class="morabba-font"><span class="fa fa-search"></span> جستجو در شب یلدا</h1>
+        <p>نام کالا، برند یا دسته‌بندی مورد نظر خود را وارد کنید.</p>
+        <form class="search-form" action="search.html" method="get" id="searchForm">
+            <input type="text" name="q" id="searchInput" placeholder="مثلاً: مک‌بوک، ایسوس، لپ‌تاپ گیمینگ ...">
+            <button type="submit"><span class="fa fa-search"></span> جستجو</button>
+        </form>
+        <div class="search-suggest">
+            <span>جستجوهای پرطرفدار:</span>
+            <a href="search.html?q=مک‌بوک">مک‌بوک</a>
+            <a href="search.html?q=ایسوس">ایسوس</a>
+            <a href="search.html?q=گیمینگ">لپ‌تاپ گیمینگ</a>
+            <a href="search.html?q=اولترابوک">اولترابوک</a>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-2">
+        <aside class="col-lg-3 search-sidebar">
+            <div class="filter-card">
+                <h3><span class="fa fa-filter"></span> نوع محصول</h3>
+                <label class="filter-option">
+                    <input type="checkbox" class="js-filter" value="ultrabook">
+                    <span>اولترابوک</span>
+                    <span class="opt-count">۴</span>
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox" class="js-filter" value="laptop">
+                    <span>لپ‌تاپ</span>
+                    <span class="opt-count">۳</span>
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox" class="js-filter" value="gaming">
+                    <span>لپ‌تاپ گیمینگ</span>
+                    <span class="opt-count">۲</span>
+                </label>
+            </div>
+
+            <div class="filter-card">
+                <h3><span class="fa fa-tags"></span> برند</h3>
+                <label class="filter-option">
+                    <input type="checkbox" class="js-filter js-brand" value="apple">
+                    <span>اپل</span>
+                    <span class="opt-count">۳</span>
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox" class="js-filter js-brand" value="asus">
+                    <span>ایسوس</span>
+                    <span class="opt-count">۵</span>
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox" class="js-filter js-brand" value="lenovo">
+                    <span>لنوو</span>
+                    <span class="opt-count">۱</span>
+                </label>
+            </div>
+
+            <div class="filter-card">
+                <h3><span class="fa fa-money-bill"></span> محدوده قیمت</h3>
+                <input type="range" class="price-range" id="priceRange" min="20000000" max="120000000" step="1000000" value="120000000">
+                <div class="price-range-labels">
+                    <span>تا <b id="priceLabel">۱۲۰,۰۰۰,۰۰۰</b> تومان</span>
+                </div>
+            </div>
+
+            <div class="filter-card">
+                <h3><span class="fa fa-star"></span> امتیاز</h3>
+                <label class="filter-option">
+                    <input type="radio" name="rating" class="js-filter js-rating" value="0" checked>
+                    <span>همه امتیازها</span>
+                </label>
+                <label class="filter-option">
+                    <input type="radio" name="rating" class="js-filter js-rating" value="4.5">
+                    <span>۴.۵ به بالا</span>
+                </label>
+                <label class="filter-option">
+                    <input type="radio" name="rating" class="js-filter js-rating" value="4.8">
+                    <span>۴.۸ به بالا</span>
+                </label>
+            </div>
+
+            <div class="filter-card">
+                <h3><span class="fa fa-check-circle"></span> وضعیت</h3>
+                <label class="filter-option">
+                    <input type="checkbox" class="js-filter" id="onlyAvailable" checked>
+                    <span>فقط کالاهای موجود</span>
+                </label>
+            </div>
+
+            <button type="button" class="filter-reset" id="resetFilters">حذف همه فیلترها</button>
+        </aside>
+
+        <div class="col-lg-9">
+            <div class="results-toolbar">
+                <div class="results-count" id="resultsSummary">
+                    <b id="resultCount">۹</b> <span id="resultLabel">کالا پیدا شد</span>
+                </div>
+                <div class="sort-wrap">
+                    <label for="sortSelect">مرتب‌سازی:</label>
+                    <select class="sort-select" id="sortSelect">
+                        <option value="relevance">مرتبط‌ترین</option>
+                        <option value="cheap">ارزان‌ترین</option>
+                        <option value="expensive">گران‌ترین</option>
+                        <option value="rated">پر‌امتیازترین</option>
+                        <option value="new">جدیدترین</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="newest-grid search-grid mt-3" id="resultsGrid">
+                <div class="newest-card search-card" data-order="1" data-title="لپ تاپ ۱۳ اینچی اپل مدل MacBook Air M2" data-brand="apple" data-brand-name="اپل" data-type="ultrabook" data-price="59900000" data-rate="4.8" data-stock="1">
+                    <span class="search-discount">۱۲٪</span>
+                    <span class="newest-badge">جدید</span>
+                    <a href="product.html" class="search-card-link">
+                        <div class="newest-card-image"><img src="img/mahsolat1.webp" alt="مک‌بوک ایر M2"></div>
+                    </a>
+                    <div class="newest-card-body">
+                        <span class="newest-brand">اپل</span>
+                        <h3 class="search-card-title"><a href="product.html">لپ تاپ ۱۳ اینچی اپل مدل MacBook Air M2</a></h3>
+                        <div class="newest-rating">
+                            <span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span>
+                            <span class="rate-count">(۴.۸)</span>
+                        </div>
+                        <div class="newest-price-row">
+                            <div class="newest-price">۵۹,۹۰۰,۰۰۰ <small>تومان</small></div>
+                            <button type="button" class="newest-cart" aria-label="افزودن به سبد خرید"><span class="fa fa-shopping-cart"></span></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="newest-card search-card" data-order="2" data-title="لپ تاپ ۱۵ اینچی ایسوس مدل Vivobook 15" data-brand="asus" data-brand-name="ایسوس" data-type="laptop" data-price="33750000" data-rate="4.5" data-stock="1">
+                    <span class="search-discount">۲۵٪</span>
+                    <a href="product.html" class="search-card-link">
+                        <div class="newest-card-image"><img src="img/mahsolat.webp" alt="ایسوس Vivobook 15"></div>
+                    </a>
+                    <div class="newest-card-body">
+                        <span class="newest-brand">ایسوس</span>
+                        <h3 class="search-card-title"><a href="product.html">لپ تاپ ۱۵ اینچی ایسوس مدل Vivobook 15</a></h3>
+                        <div class="newest-rating">
+                            <span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa-regular fa-star"></span>
+                            <span class="rate-count">(۴.۵)</span>
+                        </div>
+                        <div class="newest-price-row">
+                            <div class="newest-price">۳۳,۷۵۰,۰۰۰ <small>تومان</small></div>
+                            <button type="button" class="newest-cart" aria-label="افزودن به سبد خرید"><span class="fa fa-shopping-cart"></span></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="newest-card search-card" data-order="3" data-title="لپ تاپ گیمینگ ۱۵ اینچی ایسوس مدل TUF Gaming F15" data-brand="asus" data-brand-name="ایسوس" data-type="gaming" data-price="76500000" data-rate="4.9" data-stock="1">
+                    <span class="search-discount">۱۵٪</span>
+                    <a href="product.html" class="search-card-link">
+                        <div class="newest-card-image"><img src="img/mahsolat3.webp" alt="ایسوس TUF Gaming F15"></div>
+                    </a>
+                    <div class="newest-card-body">
+                        <span class="newest-brand">ایسوس</span>
+                        <h3 class="search-card-title"><a href="product.html">لپ تاپ گیمینگ ۱۵ اینچی ایسوس مدل TUF Gaming F15</a></h3>
+                        <div class="newest-rating">
+                            <span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span>
+                            <span class="rate-count">(۴.۹)</span>
+                        </div>
+                        <div class="newest-price-row">
+                            <div class="newest-price">۷۶,۵۰۰,۰۰۰ <small>تومان</small></div>
+                            <button type="button" class="newest-cart" aria-label="افزودن به سبد خرید"><span class="fa fa-shopping-cart"></span></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="newest-card search-card" data-order="4" data-title="لپ تاپ ۱۴ اینچی اپل مدل MacBook Pro M3" data-brand="apple" data-brand-name="اپل" data-type="ultrabook" data-price="99000000" data-rate="4.9" data-stock="1">
+                    <span class="search-discount">۱۸٪</span>
+                    <a href="product.html" class="search-card-link">
+                        <div class="newest-card-image"><img src="img/mahsolat4.webp" alt="مک‌بوک پرو M3"></div>
+                    </a>
+                    <div class="newest-card-body">
+                        <span class="newest-brand">اپل</span>
+                        <h3 class="search-card-title"><a href="product.html">لپ تاپ ۱۴ اینچی اپل مدل MacBook Pro M3</a></h3>
+                        <div class="newest-rating">
+                            <span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span>
+                            <span class="rate-count">(۴.۹)</span>
+                        </div>
+                        <div class="newest-price-row">
+                            <div class="newest-price">۹۹,۰۰۰,۰۰۰ <small>تومان</small></div>
+                            <button type="button" class="newest-cart" aria-label="افزودن به سبد خرید"><span class="fa fa-shopping-cart"></span></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="newest-card search-card" data-order="5" data-title="لپ تاپ ۱۴ اینچی ایسوس مدل Zenbook 14" data-brand="asus" data-brand-name="ایسوس" data-type="ultrabook" data-price="44000000" data-rate="4.6" data-stock="1">
+                    <span class="search-discount">۲۰٪</span>
+                    <a href="product.html" class="search-card-link">
+                        <div class="newest-card-image"><img src="img/mahsolat5.webp" alt="ایسوس Zenbook 14"></div>
+                    </a>
+                    <div class="newest-card-body">
+                        <span class="newest-brand">ایسوس</span>
+                        <h3 class="search-card-title"><a href="product.html">لپ تاپ ۱۴ اینچی ایسوس مدل Zenbook 14</a></h3>
+                        <div class="newest-rating">
+                            <span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa-regular fa-star"></span>
+                            <span class="rate-count">(۴.۶)</span>
+                        </div>
+                        <div class="newest-price-row">
+                            <div class="newest-price">۴۴,۰۰۰,۰۰۰ <small>تومان</small></div>
+                            <button type="button" class="newest-cart" aria-label="افزودن به سبد خرید"><span class="fa fa-shopping-cart"></span></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="newest-card search-card" data-order="6" data-title="لپ تاپ گیمینگ ۱۵ اینچی ایسوس مدل TUF F15" data-brand="asus" data-brand-name="ایسوس" data-type="gaming" data-price="69700000" data-rate="4.4" data-stock="1">
+                    <span class="search-discount">۱۵٪</span>
+                    <a href="product.html" class="search-card-link">
+                        <div class="newest-card-image"><img src="img/mahsolat2.webp" alt="ایسوس TUF F15"></div>
+                    </a>
+                    <div class="newest-card-body">
+                        <span class="newest-brand">ایسوس</span>
+                        <h3 class="search-card-title"><a href="product.html">لپ تاپ گیمینگ ۱۵ اینچی ایسوس مدل TUF F15</a></h3>
+                        <div class="newest-rating">
+                            <span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa-regular fa-star"></span>
+                            <span class="rate-count">(۴.۴)</span>
+                        </div>
+                        <div class="newest-price-row">
+                            <div class="newest-price">۶۹,۷۰۰,۰۰۰ <small>تومان</small></div>
+                            <button type="button" class="newest-cart" aria-label="افزودن به سبد خرید"><span class="fa fa-shopping-cart"></span></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="newest-card search-card" data-order="7" data-title="لپ تاپ ۱۳ اینچی اپل مدل MacBook Air M1" data-brand="apple" data-brand-name="اپل" data-type="ultrabook" data-price="63750000" data-rate="4.3" data-stock="1">
+                    <span class="search-discount">۱۵٪</span>
+                    <a href="product.html" class="search-card-link">
+                        <div class="newest-card-image"><img src="img/mahsolat1.webp" alt="مک‌بوک ایر M1"></div>
+                    </a>
+                    <div class="newest-card-body">
+                        <span class="newest-brand">اپل</span>
+                        <h3 class="search-card-title"><a href="product.html">لپ تاپ ۱۳ اینچی اپل مدل MacBook Air M1</a></h3>
+                        <div class="newest-rating">
+                            <span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa-regular fa-star"></span>
+                            <span class="rate-count">(۴.۳)</span>
+                        </div>
+                        <div class="newest-price-row">
+                            <div class="newest-price">۶۳,۷۵۰,۰۰۰ <small>تومان</small></div>
+                            <button type="button" class="newest-cart" aria-label="افزودن به سبد خرید"><span class="fa fa-shopping-cart"></span></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="newest-card search-card" data-order="8" data-title="لپ تاپ ۱۶ اینچی ایسوس مدل VivoBook Pro" data-brand="asus" data-brand-name="ایسوس" data-type="laptop" data-price="48000000" data-rate="4.7" data-stock="1">
+                    <span class="search-discount">۲۰٪</span>
+                    <a href="product.html" class="search-card-link">
+                        <div class="newest-card-image"><img src="img/mahsolat.webp" alt="ایسوس VivoBook Pro"></div>
+                    </a>
+                    <div class="newest-card-body">
+                        <span class="newest-brand">ایسوس</span>
+                        <h3 class="search-card-title"><a href="product.html">لپ تاپ ۱۶ اینچی ایسوس مدل VivoBook Pro</a></h3>
+                        <div class="newest-rating">
+                            <span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa-regular fa-star"></span>
+                            <span class="rate-count">(۴.۷)</span>
+                        </div>
+                        <div class="newest-price-row">
+                            <div class="newest-price">۴۸,۰۰۰,۰۰۰ <small>تومان</small></div>
+                            <button type="button" class="newest-cart" aria-label="افزودن به سبد خرید"><span class="fa fa-shopping-cart"></span></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="newest-card search-card" data-order="9" data-title="لپ تاپ ۱۴ اینچی لنوو مدل ThinkPad X1 Carbon" data-brand="lenovo" data-brand-name="لنوو" data-type="laptop" data-price="85000000" data-rate="4.8" data-stock="1">
+                    <span class="search-discount">۱۰٪</span>
+                    <span class="newest-badge">پیشنهاد ویژه</span>
+                    <a href="product.html" class="search-card-link">
+                        <div class="newest-card-image"><img src="img/mahsolat3.webp" alt="لنوو ThinkPad X1 Carbon"></div>
+                    </a>
+                    <div class="newest-card-body">
+                        <span class="newest-brand">لنوو</span>
+                        <h3 class="search-card-title"><a href="product.html">لپ تاپ ۱۴ اینچی لنوو مدل ThinkPad X1 Carbon</a></h3>
+                        <div class="newest-rating">
+                            <span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span>
+                            <span class="rate-count">(۴.۸)</span>
+                        </div>
+                        <div class="newest-price-row">
+                            <div class="newest-price">۸۵,۰۰۰,۰۰۰ <small>تومان</small></div>
+                            <button type="button" class="newest-cart" aria-label="افزودن به سبد خرید"><span class="fa fa-shopping-cart"></span></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="search-empty" id="emptyState" hidden>
+                <span class="fa fa-search-minus"></span>
+                <h3>کالایی با این مشخصات پیدا نشد</h3>
+                <p>فیلترها یا عبارت جستجو را تغییر دهید تا نتایج بیشتری ببینید.</p>
+                <button type="button" id="emptyReset">نمایش همه محصولات</button>
+            </div>
+
+            <div class="search-pagination">
+                <a href="#" class="active">۱</a>
+                <a href="#">۲</a>
+                <a href="#">۳</a>
+                <a href="#" aria-label="صفحه بعد"><span class="fa fa-chevron-left"></span></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="search-features">
+        <div class="search-feature"><span class="fa fa-truck"></span>ارسال سریع به سراسر کشور</div>
+        <div class="search-feature"><span class="fa fa-shield-alt"></span>ضمانت اصالت کالا</div>
+        <div class="search-feature"><span class="fa fa-undo"></span>۷ روز مهلت بازگشت</div>
+        <div class="search-feature"><span class="fa fa-headset"></span>پشتیبانی ۲۴ ساعته</div>
+    </div>
+    <div style="height:30px"></div>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-top">
+            <div class="footer-col footer-about">
+                <h3 class="morabba-font footer-logo"><span>شب یلدا</span></h3>
+                <p>شب یلدا، تجربه‌ای متفاوت از خرید آنلاین لوازم دیجیتال و خانگی؛ با ضمانت اصالت کالا، ارسال سریع و پشتیبانی واقعی.<br>شب یلدا، همدم شب‌های سردتان.</p>
+            </div>
+            <div class="footer-col">
+                <h4>دسترسی سریع</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">صفحه اصلی</a></li>
+                    <li><a href="categories.html">دسته‌بندی‌ها</a></li>
+                    <li><a href="best-seller.html">پر‌فروش‌ترین‌ها</a></li>
+                    <li><a href="specialoffers.html">تخفیف‌های ویژه</a></li>
+                    <li><a href="">مقالات</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>خدمات مشتریان</h4>
+                <ul class="footer-links">
+                    <li><a href="tracking.html">پیگیری سفارش</a></li>
+                    <li><a href="">رویه بازگشت کالا</a></li>
+                    <li><a href="">شرایط گارانتی</a></li>
+                    <li><a href="">سوالات متداول</a></li>
+                    <li><a href="">تماس با ما</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>تماس با ما</h4>
+                <ul class="footer-contact">
+                    <li><span class="fa fa-map-marker-alt"></span>تهران، خیابان ولیعصر، پلاک ۱۲۳</li>
+                    <li><span class="fa fa-phone"></span><a href="tel:02112345678">۰۲۱-۱۲۳۴۵۶۷۸</a></li>
+                    <li><span class="fa fa-envelope"></span><a href="mailto:info@shabyalda.ir">info@shabyalda.ir</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-trust">
+            <span class="footer-trust-title">نمادهای اعتماد</span>
+            <div class="footer-trust-logos">
+                <a href="" class="trust-item"><img src="img/symbol-1.png" alt="نماد اعتماد الکترونیکی"><span>نماد اعتماد الکترونیکی</span></a>
+                <a href="" class="trust-item"><img src="img/symbol-2.png" alt="نماد ساماندهی"><span>نماد ساماندهی</span></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© ۱۴۰۴ شب یلدا (SHAB YALDA) — تمامی حقوق مادی و معنوی محفوظ است.</p>
+            <p>ساخته شده با <span class="fa fa-heart"></span> برای خرید بهتر</p>
+        </div>
+    </div>
+</footer>
+
+<script src="js/script.js"></script>
+<script>
+    (function () {
+        var grid = document.getElementById('resultsGrid');
+        var cards = Array.prototype.slice.call(grid.querySelectorAll('.search-card'));
+        var countEl = document.getElementById('resultCount');
+        var labelEl = document.getElementById('resultLabel');
+        var emptyState = document.getElementById('emptyState');
+        var searchInput = document.getElementById('searchInput');
+        var priceRange = document.getElementById('priceRange');
+        var priceLabel = document.getElementById('priceLabel');
+        var onlyAvailable = document.getElementById('onlyAvailable');
+        var sortSelect = document.getElementById('sortSelect');
+
+        function faNum(value) {
+            return Number(value).toLocaleString('fa-IR');
+        }
+
+        function normalize(text) {
+            return String(text || '')
+                .replace(/ي/g, 'ی')
+                .replace(/ك/g, 'ک')
+                .replace(/\u200c/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim()
+                .toLowerCase();
+        }
+
+        // پر کردن فیلد جستجو از آدرس صفحه
+        try {
+            var params = new URLSearchParams(window.location.search);
+            var query = params.get('q');
+            if (query) {
+                searchInput.value = query;
+            }
+        } catch (error) {
+            // اگر مرورگر از URLSearchParams پشتیبانی نکند، جستجو خالی می‌ماند
+        }
+
+        function checkedValues(selector) {
+            return Array.prototype.slice
+                .call(document.querySelectorAll(selector))
+                .filter(function (input) { return input.checked; })
+                .map(function (input) { return input.value; });
+        }
+
+        function applyFilters() {
+            var query = normalize(searchInput.value);
+            var types = checkedValues('.filter-card input[type="checkbox"]:not(.js-brand):not(#onlyAvailable)');
+            var brands = checkedValues('.js-brand');
+            var ratingInput = document.querySelector('.js-rating:checked');
+            var minRating = ratingInput ? parseFloat(ratingInput.value) : 0;
+            var maxPrice = parseInt(priceRange.value, 10);
+            var availableOnly = onlyAvailable.checked;
+            var visible = 0;
+
+            cards.forEach(function (card) {
+                var title = normalize(card.dataset.title);
+                var brandName = normalize(card.dataset.brandName);
+                var matchQuery = !query || title.indexOf(query) !== -1 || brandName.indexOf(query) !== -1;
+                var matchType = types.length === 0 || types.indexOf(card.dataset.type) !== -1;
+                var matchBrand = brands.length === 0 || brands.indexOf(card.dataset.brand) !== -1;
+                var matchPrice = parseInt(card.dataset.price, 10) <= maxPrice;
+                var matchRating = parseFloat(card.dataset.rate) >= minRating;
+                var matchStock = !availableOnly || card.dataset.stock === '1';
+
+                var show = matchQuery && matchType && matchBrand && matchPrice && matchRating && matchStock;
+                card.style.display = show ? '' : 'none';
+                if (show) { visible++; }
+            });
+
+            countEl.textContent = faNum(visible);
+            labelEl.textContent = query
+                ? 'کالا برای «' + searchInput.value + '»'
+                : 'کالا پیدا شد';
+            emptyState.hidden = visible !== 0;
+            grid.style.display = visible === 0 ? 'none' : '';
+        }
+
+        document.querySelectorAll('.js-filter').forEach(function (input) {
+            input.addEventListener('change', applyFilters);
+        });
+
+        priceRange.addEventListener('input', function () {
+            priceLabel.textContent = faNum(priceRange.value);
+            applyFilters();
+        });
+
+        sortSelect.addEventListener('change', function () {
+            var mode = sortSelect.value;
+            var sorted = cards.slice().sort(function (a, b) {
+                if (mode === 'cheap') { return +a.dataset.price - +b.dataset.price; }
+                if (mode === 'expensive') { return +b.dataset.price - +a.dataset.price; }
+                if (mode === 'rated') { return +b.dataset.rate - +a.dataset.rate; }
+                if (mode === 'new') { return +b.dataset.order - +a.dataset.order; }
+                return +a.dataset.order - +b.dataset.order;
+            });
+            sorted.forEach(function (card) { grid.appendChild(card); });
+        });
+
+        function resetAll() {
+            document.querySelectorAll('.filter-card input[type="checkbox"]').forEach(function (input) {
+                input.checked = false;
+            });
+            var allRating = document.querySelector('.js-rating[value="0"]');
+            if (allRating) { allRating.checked = true; }
+            onlyAvailable.checked = true;
+            priceRange.value = priceRange.max;
+            priceLabel.textContent = faNum(priceRange.value);
+            searchInput.value = '';
+            sortSelect.value = 'relevance';
+            cards.slice().sort(function (a, b) {
+                return +a.dataset.order - +b.dataset.order;
+            }).forEach(function (card) { grid.appendChild(card); });
+            applyFilters();
+        }
+
+        document.getElementById('resetFilters').addEventListener('click', resetAll);
+        document.getElementById('emptyReset').addEventListener('click', resetAll);
+
+        priceLabel.textContent = faNum(priceRange.value);
+        applyFilters();
+    })();
+</script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

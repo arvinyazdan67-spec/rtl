@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>مشخصات کاربر | پنل کاربری شب یلدا</title>
+    <link rel="stylesheet" href="css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/fontawesome/fontawesome.min.css">
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem("yalda-theme");
+                var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                document.documentElement.setAttribute("data-theme", savedTheme || (prefersDark ? "dark" : "light"));
+            } catch (error) {
+                document.documentElement.setAttribute("data-theme", "light");
+            }
+        })();
+    </script>
+</head>
+<body class="auth-page dash-page">
+
+<header class="auth-header">
+    <div class="container auth-header-inner">
+        <a href="index.html" class="auth-logo morabba-font">
+            <span>شب یلدا</span>
+        </a>
+        <div class="auth-header-actions">
+            <a href="index.html" class="auth-back">
+                <span class="fa fa-arrow-right"></span>
+                بازگشت به فروشگاه
+            </a>
+            <button type="button" id="themeToggle" class="auth-theme-toggle" aria-label="فعال کردن حالت شب" aria-pressed="false" title="حالت شب">
+                <span class="fa fa-moon" id="themeIcon"></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main class="container dash-layout">
+    <aside class="dash-sidebar">
+        <div class="dash-user">
+            <div class="dash-avatar"><span class="fa fa-user"></span></div>
+            <div>
+                <h3>سارا محمدی</h3>
+                <p>۰۹۱۲۳۴۵۶۷۸۹</p>
+            </div>
+        </div>
+        <nav class="dash-nav">
+            <a href="profile.html" class="active"><span class="fa fa-user"></span> مشخصات کاربر</a>
+            <a href="orders.html"><span class="fa fa-box"></span> سفارشات من</a>
+            <a href="favorites.html"><span class="fa fa-heart"></span> علاقه‌مندی‌ها</a>
+            <a href="addresses.html"><span class="fa fa-map-marker-alt"></span> آدرس‌های من</a>
+            <a href="tracking.html"><span class="fa fa-truck"></span> پیگیری سفارش</a>
+            <a href="notifications.html"><span class="fa fa-bell"></span> اعلانات <span class="dash-badge">۳</span></a>
+            <a href="login.html" class="dash-logout"><span class="fa fa-sign-out-alt"></span> خروج از حساب</a>
+        </nav>
+    </aside>
+
+    <section class="dash-content">
+        <div class="dash-head">
+            <div>
+                <h1>مشخصات کاربر</h1>
+                <p>اطلاعات حساب خود را مشاهده و ویرایش کنید.</p>
+            </div>
+        </div>
+
+        <form id="profileForm" novalidate>
+            <div class="dash-form-grid">
+                <div class="dash-field">
+                    <label for="fullName">نام و نام خانوادگی</label>
+                    <input type="text" id="fullName" value="سارا محمدی">
+                </div>
+                <div class="dash-field">
+                    <label for="mobile">شماره موبایل</label>
+                    <input type="tel" id="mobile" value="۰۹۱۲۳۴۵۶۷۸۹" dir="ltr">
+                </div>
+                <div class="dash-field">
+                    <label for="email">ایمیل</label>
+                    <input type="email" id="email" value="sara.mohammadi@example.com" dir="ltr">
+                </div>
+                <div class="dash-field">
+                    <label for="nationalCode">کد ملی</label>
+                    <input type="text" id="nationalCode" value="۰۰۱۲۳۴۵۶۷۸">
+                </div>
+                <div class="dash-field">
+                    <label for="birthDate">تاریخ تولد</label>
+                    <input type="text" id="birthDate" value="۱۳۷۵/۰۵/۱۲">
+                </div>
+                <div class="dash-field">
+                    <label for="gender">جنسیت</label>
+                    <select id="gender">
+                        <option>زن</option>
+                        <option>مرد</option>
+                    </select>
+                </div>
+                <div class="dash-field dash-field-full">
+                    <label for="bio">درباره من</label>
+                    <textarea id="bio" placeholder="درباره خودتان بنویسید..."></textarea>
+                </div>
+            </div>
+
+            <div class="dash-form-actions">
+                <button type="submit" class="dash-btn">ذخیره تغییرات</button>
+                <span class="dash-save-msg" id="profileSaved" aria-live="polite"></span>
+            </div>
+        </form>
+    </section>
+</main>
+
+<script src="js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+<script src="js/dashboard.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

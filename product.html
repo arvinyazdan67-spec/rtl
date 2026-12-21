@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>لپ تاپ ۱۳ اینچی اپل مدل MacBook Air M2 | شب یلدا</title>
+    <link rel="stylesheet" href="css/bootstrap.rtl.min.css">
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/fontawesome/fontawesome.min.css">
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem("yalda-theme");
+                var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                document.documentElement.setAttribute("data-theme", savedTheme || (prefersDark ? "dark" : "light"));
+            } catch (error) {
+                document.documentElement.setAttribute("data-theme", "light");
+            }
+        })();
+    </script>
+    <style>
+        .pd-breadcrumb{font-size:.85rem;margin:16px 4px;color:var(--text-muted);display:flex;flex-wrap:wrap;gap:6px}
+        .pd-breadcrumb a{color:inherit}
+        .pd-breadcrumb a:hover{color:var(--accent)}
+        .pd-breadcrumb .sep{opacity:.5}
+
+        .pd-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:26px;align-items:start}
+        .pd-gallery{
+            background:var(--surface);border:1px solid var(--border);border-radius:20px;
+            padding:16px;box-shadow:var(--shadow);position:relative;
+        }
+        .pd-gallery-badges{position:absolute;top:26px;right:26px;z-index:2;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+        .pd-gallery-badges span{font-size:11px;color:var(--text);padding:4px 12px;border-radius:50px;font-weight:700}
+        .pd-gallery-badges .disc{background:var(--accent-strong)}
+        .pd-gallery-badges .new{background:var(--accent)}
+        .pd-main-image{
+            display:flex;align-items:center;justify-content:center;height:400px;padding:8px;
+            border-radius:14px;background:var(--product-image-bg);overflow:hidden;
+        }
+        .pd-main-image img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;transform:scale(1.12);transition:transform .35s ease}
+        .pd-main-image:hover img{transform:scale(1.18)}
+        .pd-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+        .pd-thumb{
+            display:flex;align-items:center;justify-content:center;height:78px;padding:8px;
+            background:var(--surface-2);border:1px solid var(--border);border-radius:12px;
+            cursor:pointer;transition:border-color .2s ease,box-shadow .2s ease;
+        }
+        .pd-thumb img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;transform:scale(1.14)}
+        .pd-thumb:hover{border-color:var(--accent-soft)}
+        .pd-thumb.active{border-color:var(--accent);box-shadow:0 0 0 2px var(--primary-soft)}
+
+        .pd-info{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+        .pd-brand-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+        .pd-brand{font-size:.82rem;font-weight:600;color:var(--accent);background:var(--primary-soft);border-radius:999px;padding:4px 12px}
+        .pd-stock{font-size:.78rem;color:var(--accent);display:flex;align-items:center;gap:6px}
+        .pd-stock::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}
+        .pd-info h1{font-size:1.35rem;line-height:1.9;margin:0 0 12px;font-weight:700}
+        .pd-meta{display:flex;flex-wrap:wrap;align-items:center;gap:14px;font-size:.82rem;color:var(--text-muted);padding-bottom:14px;border-bottom:1px solid var(--border)}
+        .pd-stars{color:var(--accent);display:flex;align-items:center;gap:2px}
+        .pd-stars .pd-rate-value{color:var(--text);font-weight:700;margin-right:6px}
+        .pd-meta a{color:var(--accent)}
+        .pd-meta .pd-code{display:flex;align-items:center;gap:6px}
+
+        .pd-highlights{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+        .pd-highlights li{display:flex;align-items:flex-start;gap:8px;font-size:.86rem;color:var(--text);line-height:1.8}
+        .pd-highlights li span.fa{color:var(--accent);font-size:.8rem;margin-top:7px}
+
+        .pd-options{margin-top:16px;display:grid;gap:14px}
+        .pd-option-label{font-size:.84rem;font-weight:600;margin-bottom:8px;display:block;color:var(--text)}
+        .pd-option-label small{color:var(--text-muted);font-weight:400}
+        .pd-option-list{display:flex;flex-wrap:wrap;gap:8px}
+        .pd-chip{
+            border:1px solid var(--border);background:var(--surface-2);color:var(--text);
+            border-radius:10px;padding:7px 14px;font-size:.82rem;cursor:pointer;transition:.2s;
+            display:flex;align-items:center;gap:7px;
+        }
+        .pd-chip:hover{border-color:var(--accent-soft)}
+        .pd-chip.active{border-color:var(--accent);background:var(--primary-soft);color:var(--accent);font-weight:600}
+        .pd-color-dot{width:13px;height:13px;border-radius:50%;border:1px solid rgba(0,0,0,.18);display:inline-block}
+
+        .pd-buy-box{margin-top:18px;border:1px solid var(--border);border-radius:16px;padding:16px;background:var(--surface-2)}
+        .pd-price-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+        .pd-price-main{display:flex;flex-direction:column;gap:4px}
+        .pd-price-old{font-size:.8rem;color:var(--price-old);text-decoration:line-through}
+        .pd-price-new{font-size:1.55rem;font-weight:800;color:var(--text)}
+        .pd-price-new small{font-size:.78rem;font-weight:400;color:var(--text-muted)}
+        .pd-save{font-size:.76rem;color:var(--accent);background:var(--primary-soft);border-radius:8px;padding:5px 10px;font-weight:600}
+        .pd-buy-actions{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+        .pd-qty{display:flex;align-items:center;border:1px solid var(--border);border-radius:12px;background:var(--surface);overflow:hidden}
+        .pd-qty button{width:36px;height:40px;border:none;background:transparent;color:var(--text);font-size:1rem;cursor:pointer;transition:background .2s}
+        .pd-qty button:hover{background:var(--primary-soft);color:var(--accent)}
+        .pd-qty input{width:42px;height:40px;border:none;border-inline:1px solid var(--border);text-align:center;background:transparent;color:var(--text);font-size:.9rem;font-weight:700;outline:none}
+        .pd-add-cart{
+            flex:1;min-width:180px;display:flex;align-items:center;justify-content:center;gap:8px;
+            border:none;border-radius:12px;background:var(--accent);color:var(--surface);padding:11px 20px;
+            font-size:.9rem;font-weight:600;cursor:pointer;transition:background .2s;
+        }
+        .pd-add-cart:hover{background:var(--accent-strong)}
+        .pd-fav{
+            width:44px;height:44px;display:flex;align-items:center;justify-content:center;
+            border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text-muted);
+            cursor:pointer;font-size:1rem;transition:.2s;
+        }
+        .pd-fav:hover,.pd-fav.active{color:var(--accent-strong);border-color:var(--border);background:var(--primary-soft)}
+        .pd-ship-note{display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--text-muted);margin-top:12px}
+        .pd-ship-note span.fa{color:var(--accent)}
+
+        .pd-trust{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+        .pd-trust-item{display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--text-muted)}
+        .pd-trust-item span.fa{color:var(--accent);font-size:.95rem;width:20px;text-align:center}
+
+        .pd-tabs{margin-top:28px;background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+        .pd-tab-nav{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--border);background:var(--surface-2)}
+        .pd-tab-btn{
+            border:none;background:transparent;color:var(--text-muted);padding:14px 22px;font-size:.9rem;
+            cursor:pointer;position:relative;transition:color .2s;
+        }
+        .pd-tab-btn:hover{color:var(--accent)}
+        .pd-tab-btn.active{color:var(--accent);font-weight:700}
+        .pd-tab-btn.active::after{content:"";position:absolute;right:16px;left:16px;bottom:-1px;height:2px;background:var(--accent);border-radius:2px}
+        .pd-tab-panel{padding:22px;display:none;font-size:.9rem;line-height:2;color:var(--text)}
+        .pd-tab-panel.active{display:block}
+        .pd-tab-panel h3{font-size:1rem;font-weight:700;margin:0 0 10px}
+        .pd-tab-panel p{color:var(--text-muted);margin-bottom:12px}
+        .pd-tab-panel ul{color:var(--text-muted);padding-right:20px;display:grid;gap:4px;margin-bottom:8px}
+
+        .pd-spec-table{width:100%;border-collapse:collapse;font-size:.86rem}
+        .pd-spec-table tr{border-bottom:1px solid var(--border)}
+        .pd-spec-table tr:last-child{border-bottom:none}
+        .pd-spec-table th,.pd-spec-table td{padding:11px 12px;text-align:right;vertical-align:top}
+        .pd-spec-table th{width:34%;color:var(--text-muted);font-weight:500;background:var(--surface-2)}
+        .pd-spec-table td{color:var(--text)}
+
+        .pd-reviews-summary{display:flex;flex-wrap:wrap;gap:24px;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--border);margin-bottom:18px}
+        .pd-score{text-align:center;min-width:120px}
+        .pd-score strong{display:block;font-size:2.2rem;line-height:1.2;color:var(--text)}
+        .pd-score span{font-size:.78rem;color:var(--text-muted)}
+        .pd-bars{flex:1;min-width:220px;display:grid;gap:7px}
+        .pd-bar-row{display:flex;align-items:center;gap:10px;font-size:.76rem;color:var(--text-muted)}
+        .pd-bar-row .bar{flex:1;height:7px;background:var(--surface-2);border-radius:999px;overflow:hidden}
+        .pd-bar-row .bar i{display:block;height:100%;background:var(--accent);border-radius:999px}
+        .pd-review{border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px;background:var(--surface-2)}
+        .pd-review-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+        .pd-review-user{display:flex;align-items:center;gap:9px;font-size:.84rem;font-weight:600;color:var(--text)}
+        .pd-avatar{width:34px;height:34px;border-radius:50%;background:var(--primary-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700}
+        .pd-review-date{font-size:.74rem;color:var(--text-muted)}
+        .pd-review p{margin:0;font-size:.84rem;line-height:1.9;color:var(--text-muted)}
+        .pd-review-stars{color:var(--accent);font-size:.76rem;margin-bottom:6px}
+
+        .pd-related{margin-top:34px}
+        .pd-related-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+        .pd-related-head h2{font-size:1.2rem;font-weight:700;margin:0;display:flex;align-items:center;gap:9px}
+        .pd-related-head h2::before{content:"";width:5px;height:22px;border-radius:6px;background:var(--accent);display:inline-block}
+        .pd-related-head a{font-size:.82rem;color:var(--accent);display:flex;align-items:center;gap:6px}
+
+        .pd-toast{
+            position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);z-index:2000;
+            background:var(--surface);color:var(--text);border-radius:999px;padding:11px 22px;font-size:.85rem;
+            display:flex;align-items:center;gap:9px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;
+            box-shadow:0 12px 30px rgba(0,0,0,.28);
+        }
+        .pd-toast.show{opacity:1;transform:translate(-50%,0)}
+        .pd-toast span.fa{color:var(--accent-soft)}
+
+        @media (max-width:991.98px){
+            .pd-main{grid-template-columns:1fr}
+            .pd-main-image{height:330px}
+        }
+        @media (max-width:575.98px){
+            .pd-info{padding:16px}
+            .pd-info h1{font-size:1.12rem}
+            .pd-main-image{height:270px;padding:8px}
+            .pd-tab-btn{padding:12px 14px;font-size:.84rem}
+            .pd-tab-panel{padding:16px}
+            .pd-buy-actions{gap:8px}
+            .pd-add-cart{min-width:0;padding:11px 12px;font-size:.84rem}
+            .pd-price-new{font-size:1.3rem}
+        }
+    </style>
+</head>
+<body>
+<div class="main-navbar">
+    <div class="container mt-2 main-navbar-top d-flex justify-content-between align-items-center">
+        <button class="main-menu-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-label="باز کردن منو">
+            <span class="fa fa-bars"></span>
+        </button>
+        <div class="main-navbar-top-right">
+            <form action="search.html" method="get">
+                <input type="text" name="q" placeholder="جستجو در شب یلدا ...">
+                <span class="fa fa-search"></span>
+            </form>
+        </div>
+        <div class="main-navbar-top-middle">
+            <h2 class="morabba-font"><span class="morabba-font">شب یلدا</span></h2>
+            <p>تجربه یک خرید با کیفیت</p>
+        </div>
+        <div class="main-navbar-top-left">
+            <a href="login.html">
+                <span class="fa fa-user"></span>
+                <span class="account-link-text d-none d-sm-inline">حساب کاربری</span>
+            </a>
+            <a href="#" id="themeToggle" class="theme-toggle" role="button" aria-label="فعال کردن حالت شب" aria-pressed="false" title="تغییر حالت شب و روز">
+                <span class="fa fa-moon" id="themeIcon"></span>
+            </a>
+            <a href="cart.html" class="cart-nav-link" title="سبد خرید"><span class="fa fa-shopping-cart"></span></a>
+        </div>
+    </div>
+    <div class="container main-navbar-bottom menu-background-color d-none d-lg-flex justify-content-between align-items-center mt-2">
+        <div class="main-navbar-bottom-right">
+            <ul>
+                <li><a href="index.html">صفحه اصلی</a></li>
+                <li><a href="categories.html">دسته‌بندی‌ها</a></li>
+                <li><a href="best-seller.html">پر‌فروش‌ترین‌ها</a></li>
+                <li><a href="specialoffers.html">تخفیف‌های ویژه</a></li>
+                <li><a href="">درباره ما</a></li>
+                <li><a href="">تماس با ما</a></li>
+            </ul>
+        </div>
+        <div class="main-navbar-bottom-left">
+            <p class="text-white">
+                <span class="fa fa-map-marker-alt text-white"></span>
+                آدرس خود را انتخاب نمایید.
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="offcanvas offcanvas-start main-menu-offcanvas" tabindex="-1" id="mainMenu" aria-labelledby="mainMenuLabel">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title morabba-font" id="mainMenuLabel"><span>شب یلدا</span></h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="بستن منو"></button>
+    </div>
+    <div class="offcanvas-body">
+        <p class="main-menu-caption">منوی اصلی</p>
+        <ul class="main-menu-list">
+            <li><a href="index.html"><span class="fa fa-home"></span>صفحه اصلی</a></li>
+            <li><a href="categories.html"><span class="fa fa-th-large"></span>دسته‌بندی‌ها</a></li>
+            <li><a href="best-seller.html"><span class="fa fa-fire"></span>پر‌فروش‌ترین‌ها</a></li>
+            <li><a href="specialoffers.html"><span class="fa fa-tag"></span>تخفیف‌های ویژه</a></li>
+            <li><a href=""><span class="fa fa-info-circle"></span>درباره ما</a></li>
+            <li><a href=""><span class="fa fa-phone"></span>تماس با ما</a></li>
+            <li><a href=""><span class="fa fa-question-circle"></span>سوالات متداول</a></li>
+        </ul>
+        <div class="main-menu-divider"></div>
+        <div class="main-menu-address">
+            <span class="fa fa-map-marker-alt"></span>
+            <span>آدرس خود را انتخاب نمایید.</span>
+        </div>
+        <a href="login.html" class="main-menu-account">
+            <span class="fa fa-user"></span>
+            <span>حساب کاربری</span>
+        </a>
+    </div>
+</div>
+
+<main class="container mt-4">
+    <nav class="pd-breadcrumb">
+        <a href="index.html">خانه</a>
+        <span class="sep">/</span>
+        <a href="categories.html">دسته‌بندی‌ها</a>
+        <span class="sep">/</span>
+        <a href="search.html?q=لپ تاپ">لپ‌تاپ و کامپیوتر</a>
+        <span class="sep">/</span>
+        <span>مک‌بوک ایر M2</span>
+    </nav>
+
+    <div class="pd-main">
+        <div class="pd-gallery">
+            <div class="pd-gallery-badges">
+                <span class="disc">۱۲٪ تخفیف</span>
+                <span class="new">جدید</span>
+            </div>
+            <div class="pd-main-image">
+                <img src="img/mahsolat2.webp" alt="لپ تاپ ۱۳ اینچی اپل مدل MacBook Air M2" id="pdMainImage">
+            </div>
+            <div class="pd-thumbs" id="pdThumbs">
+                <button type="button" class="pd-thumb active" data-img="img/mahsolat2.webp" aria-label="تصویر ۱">
+                    <img src="img/mahsolat2.webp" alt="نمای اول مک‌بوک ایر">
+                </button>
+                <button type="button" class="pd-thumb" data-img="img/mahsolat1.webp" aria-label="تصویر ۲">
+                    <img src="img/mahsolat1.webp" alt="نمای دوم مک‌بوک ایر">
+                </button>
+                <button type="button" class="pd-thumb" data-img="img/mahsolat.webp" aria-label="تصویر ۳">
+                    <img src="img/mahsolat.webp" alt="نمای سوم مک‌بوک ایر">
+                </button>
+            </div>
+        </div>
+
+        <div class="pd-info">
+            <div class="pd-brand-row">
+                <a href="search.html?q=اپل" class="pd-brand">اپل</a>
+                <span class="pd-stock">موجود در انبار</span>
+            </div>
+
+            <h1>لپ تاپ ۱۳ اینچی اپل مدل MacBook Air M2 با ۸ گیگابایت رم و ۲۵۶ گیگابایت SSD</h1>
+
+            <div class="pd-meta">
+                <span class="pd-stars">
+                    <span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span>
+                    <span class="pd-rate-value">۴.۸</span>
+                </span>
+                <a href="#reviewsTab">۴۸ دیدگاه ثبت‌شده</a>
+                <span class="pd-code"><span class="fa fa-barcode"></span> کد کالا: SHABYALDA-۱۰۲۴</span>
+            </div>
+
+            <ul class="pd-highlights">
+                <li><span class="fa fa-check"></span> پردازنده Apple M2 با ۸ هسته CPU و ۸ هسته GPU</li>
+                <li><span class="fa fa-check"></span> نمایشگر ۱۳.۶ اینچی Liquid Retina با رزولوشن ۲۵۶۰×۱۶۶۴</li>
+                <li><span class="fa fa-check"></span> ۸ گیگابایت حافظه یکپارچه و ۲۵۶ گیگابایت SSD</li>
+                <li><span class="fa fa-check"></span> عمر باتری تا ۱۸ ساعت و شارژ سریع MagSafe</li>
+            </ul>
+
+            <div class="pd-options">
+                <div>
+                    <span class="pd-option-label">رنگ: <small id="pdColorName">نقره‌ای</small></span>
+                    <div class="pd-option-list" id="pdColors">
+                        <button type="button" class="pd-chip active" data-name="نقره‌ای">
+                            <span class="pd-color-dot" style="background:var(--border)"></span> نقره‌ای
+                        </button>
+                        <button type="button" class="pd-chip" data-name="خاکستری">
+                            <span class="pd-color-dot" style="background:var(--text-muted)"></span> خاکستری
+                        </button>
+                        <button type="button" class="pd-chip" data-name="آبی">
+                            <span class="pd-color-dot" style="background:var(--accent-soft)"></span> آبی
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="pd-option-label">حافظه: <small id="pdStorageName">۲۵۶ گیگابایت</small></span>
+                    <div class="pd-option-list" id="pdStorage">
+                        <button type="button" class="pd-chip active" data-name="۲۵۶ گیگابایت" data-add="0">۲۵۶ گیگابایت</button>
+                        <button type="button" class="pd-chip" data-name="۵۱۲ گیگابایت" data-add="8000000">۵۱۲ گیگابایت (+۸,۰۰۰,۰۰۰)</button>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="pd-option-label">گارانتی</span>
+                    <div class="pd-option-list" id="pdWarranty">
+                        <button type="button" class="pd-chip active">گارانتی ۱۸ ماهه شب یلدا</button>
+                        <button type="button" class="pd-chip">گارانتی ۲۴ ماهه (+۲,۵۰۰,۰۰۰)</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pd-buy-box">
+                <div class="pd-price-row">
+                    <div class="pd-price-main">
+                        <span class="pd-price-old">۶۸,۰۰۰,۰۰۰ تومان</span>
+                        <span class="pd-price-new"><span id="pdPriceValue">۵۹,۹۰۰,۰۰۰</span> <small>تومان</small></span>
+                    </div>
+                    <span class="pd-save">۸,۱۰۰,۰۰۰ تومان سود شما</span>
+                </div>
+
+                <div class="pd-buy-actions">
+                    <div class="pd-qty">
+                        <button type="button" id="pdQtyMinus" aria-label="کاهش تعداد">−</button>
+                        <input type="text" id="pdQty" value="۱" readonly aria-label="تعداد">
+                        <button type="button" id="pdQtyPlus" aria-label="افزایش تعداد">+</button>
+                    </div>
+                    <button type="button" class="pd-add-cart" id="pdAddCart">
+                        <span class="fa fa-shopping-cart"></span>
+                        افزودن به سبد خرید
+                    </button>
+                    <button type="button" class="pd-fav" id="pdFav" aria-label="افزودن به علاقه‌مندی‌ها">
+                        <span class="fa-regular fa-heart"></span>
+                    </button>
+                </div>
+
+                <div class="pd-ship-note">
+                    <span class="fa fa-truck"></span>
+                    ارسال رایگان برای سفارش‌های بالای ۵ میلیون تومان
+                </div>
+            </div>
+
+            <div class="pd-trust">
+                <div class="pd-trust-item"><span class="fa fa-shield-alt"></span>ضمانت اصالت کالا</div>
+                <div class="pd-trust-item"><span class="fa fa-undo"></span>۷ روز مهلت بازگشت</div>
+                <div class="pd-trust-item"><span class="fa fa-headset"></span>پشتیبانی ۲۴ ساعته</div>
+                <div class="pd-trust-item"><span class="fa fa-credit-card"></span>پرداخت امن آنلاین</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="pd-tabs">
+        <div class="pd-tab-nav" role="tablist">
+            <button type="button" class="pd-tab-btn active" data-tab="descTab" role="tab">توضیحات محصول</button>
+            <button type="button" class="pd-tab-btn" data-tab="specsTab" role="tab">مشخصات فنی</button>
+            <button type="button" class="pd-tab-btn" data-tab="reviewsTab" id="reviewsTabBtn" role="tab">دیدگاه کاربران (۴۸)</button>
+        </div>
+
+        <div class="pd-tab-panel active" id="descTab" role="tabpanel">
+            <h3>مک‌بوک ایر M2؛ سبک، بی‌صدا و قدرتمند</h3>
+            <p>
+                مک‌بوک ایر M2 با طراحی باریک و وزن سبک، انتخابی ایده‌آل برای دانشجویان، برنامه‌نویسان و کاربران روزمره است.
+                تراشه M2 عملکرد پردازشی و گرافیکی چشمگیری ارائه می‌دهد و در عین حال مصرف انرژی پایینی دارد؛ به همین دلیل
+                حتی در کارهای سنگین نیز صدای فن را نمی‌شنوید.
+            </p>
+            <p>
+                نمایشگر Liquid Retina با پشتیبانی از یک میلیارد رنگ، تصاویری زنده و دقیق نمایش می‌دهد و برای ویرایش عکس،
+                تماشای فیلم و کارهای گرافیکی مناسب است. کیبورد جادویی با نور پس‌زمینه و تاچ‌پد بزرگ، تجربه تایپ و کار
+                روزمره را راحت‌تر می‌کند.
+            </p>
+            <h3>در جعبه محصول چه چیزی وجود دارد؟</h3>
+            <ul>
+                <li>لپ‌تاپ اپل مک‌بوک ایر M2</li>
+                <li>شارژر ۳۵ واتی USB-C و کابل شارژ MagSafe</li>
+                <li>دفترچه راهنمای فارسی و کارت گارانتی</li>
+            </ul>
+        </div>
+
+        <div class="pd-tab-panel" id="specsTab" role="tabpanel">
+            <table class="pd-spec-table">
+                <tbody>
+                <tr><th>برند</th><td>اپل (Apple)</td></tr>
+                <tr><th>مدل</th><td>MacBook Air M2</td></tr>
+                <tr><th>اندازه نمایشگر</th><td>۱۳.۶ اینچ Liquid Retina</td></tr>
+                <tr><th>رزولوشن نمایشگر</th><td>۲۵۶۰ × ۱۶۶۴ پیکسل</td></tr>
+                <tr><th>پردازنده</th><td>Apple M2 (۸ هسته‌ای)</td></tr>
+                <tr><th>حافظه رم</th><td>۸ گیگابایت یکپارچه</td></tr>
+                <tr><th>حافظه ذخیره‌سازی</th><td>۲۵۶ گیگابایت SSD</td></tr>
+                <tr><th>کارت گرافیک</th><td>Apple GPU ۸ هسته‌ای</td></tr>
+                <tr><th>سیستم‌عامل</th><td>macOS Sonoma</td></tr>
+                <tr><th>درگاه‌ها</th><td>۲ عدد Thunderbolt، جک هدفون، MagSafe ۳</td></tr>
+                <tr><th>باتری</th><td>۵۲.۶ وات‌ساعت، تا ۱۸ ساعت استفاده</td></tr>
+                <tr><th>وزن</th><td>۱.۲۴ کیلوگرم</td></tr>
+                <tr><th>گارانتی</th><td>۱۸ ماه گارانتی شب یلدا</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="pd-tab-panel" id="reviewsTab" role="tabpanel">
+            <div class="pd-reviews-summary">
+                <div class="pd-score">
+                    <strong>۴.۸</strong>
+                    <span>از ۵ — ۴۸ دیدگاه</span>
+                </div>
+                <div class="pd-bars">
+                    <div class="pd-bar-row"><span>۵ ستاره</span><span class="bar"><i style="width:82%"></i></span><span>۸۲٪</span></div>
+                    <div class="pd-bar-row"><span>۴ ستاره</span><span class="bar"><i style="width:12%"></i></span><span>۱۲٪</span></div>
+                    <div class="pd-bar-row"><span>۳ ستاره</span><span class="bar"><i style="width:4%"></i></span><span>۴٪</span></div>
+                    <div class="pd-bar-row"><span>۲ ستاره</span><span class="bar"><i style="width:1%"></i></span><span>۱٪</span></div>
+                    <div class="pd-bar-row"><span>۱ ستاره</span><span class="bar"><i style="width:1%"></i></span><span>۱٪</span></div>
+                </div>
+            </div>
+
+            <div class="pd-review">
+                <div class="pd-review-head">
+                    <div class="pd-review-user"><span class="pd-avatar">م</span> محمد رضایی</div>
+                    <span class="pd-review-date">۳ آذر ۱۴۰۴</span>
+                </div>
+                <div class="pd-review-stars">
+                    <span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span>
+                </div>
+                <p>بعد از سه ماه استفاده، باتری واقعاً عالیه و هیچ صدایی هم نداره. برای برنامه‌نویسی و کارهای دانشگاه کاملاً کافیه. ارسال هم خیلی سریع بود.</p>
+            </div>
+
+            <div class="pd-review">
+                <div class="pd-review-head">
+                    <div class="pd-review-user"><span class="pd-avatar">س</span> سارا احمدی</div>
+                    <span class="pd-review-date">۲۸ آبان ۱۴۰۴</span>
+                </div>
+                <div class="pd-review-stars">
+                    <span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa-regular fa-star"></span>
+                </div>
+                <p>کیفیت نمایشگر و سبکی دستگاه فوق‌العاده است. فقط ۲۵۶ گیگابایت حافظه برای آرشیو عکس‌ها کمی کم است؛ اگر بودجه دارید نسخه ۵۱۲ را بگیرید.</p>
+            </div>
+
+            <div class="pd-review">
+                <div class="pd-review-head">
+                    <div class="pd-review-user"><span class="pd-avatar">ع</span> علی کریمی</div>
+                    <span class="pd-review-date">۲۱ آبان ۱۴۰۴</span>
+                </div>
+                <div class="pd-review-stars">
+                    <span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span>
+                </div>
+                <p>بسته‌بندی سالم و پلمب بود. کارت گارانتی هم داخل جعبه قرار داشت. تجربه خرید خوبی از شب یلدا داشتم.</p>
+            </div>
+        </div>
+    </div>
+
+    <section class="pd-related">
+        <div class="pd-related-head">
+            <h2>محصولات مشابه</h2>
+            <a href="search.html?q=لپ تاپ">مشاهده همه <span class="fa fa-arrow-left"></span></a>
+        </div>
+
+        <div class="newest-grid">
+            <div class="newest-card">
+                <div class="newest-card-image"><img src="img/mahsolat3.webp" alt="ایسوس Vivobook 15"></div>
+                <div class="newest-card-body">
+                    <span class="newest-brand">ایسوس</span>
+                    <h3><a href="product.html" style="color:inherit">لپ تاپ ۱۵ اینچی ایسوس مدل Vivobook 15</a></h3>
+                    <div class="newest-rating">
+                        <span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa-regular fa-star"></span>
+                        <span class="rate-count">(۲۴)</span>
+                    </div>
+                    <div class="newest-price-row">
+                        <div class="newest-price">۳۳,۷۵۰,۰۰۰ <small>تومان</small></div>
+                        <button type="button" class="newest-cart" aria-label="افزودن به سبد خرید"><span class="fa fa-shopping-cart"></span></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="newest-card">
+                <div class="newest-card-image"><img src="img/mahsolat4.webp" alt="ایسوس TUF Gaming F15"></div>
+                <div class="newest-card-body">
+                    <span class="newest-brand">ایسوس</span>
+                    <h3><a href="product.html" style="color:inherit">لپ تاپ گیمینگ ۱۵ اینچی ایسوس مدل TUF Gaming F15</a></h3>
+                    <div class="newest-rating">
+                        <span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span>
+                        <span class="rate-count">(۳۸)</span>
+                    </div>
+                    <div class="newest-price-row">
+                        <div class="newest-price">۷۶,۵۰۰,۰۰۰ <small>تومان</small></div>
+                        <button type="button" class="newest-cart" aria-label="افزودن به سبد خرید"><span class="fa fa-shopping-cart"></span></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="newest-card">
+                <div class="newest-card-image"><img src="img/mahsolat5.webp" alt="اپل MacBook Pro M3"></div>
+                <div class="newest-card-body">
+                    <span class="newest-brand">اپل</span>
+                    <h3><a href="product.html" style="color:inherit">لپ تاپ ۱۴ اینچی اپل مدل MacBook Pro M3</a></h3>
+                    <div class="newest-rating">
+                        <span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span>
+                        <span class="rate-count">(۵۱)</span>
+                    </div>
+                    <div class="newest-price-row">
+                        <div class="newest-price">۹۹,۰۰۰,۰۰۰ <small>تومان</small></div>
+                        <button type="button" class="newest-cart" aria-label="افزودن به سبد خرید"><span class="fa fa-shopping-cart"></span></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="newest-card">
+                <div class="newest-card-image"><img src="img/mahsolat2.webp" alt="ایسوس Zenbook 14"></div>
+                <div class="newest-card-body">
+                    <span class="newest-brand">ایسوس</span>
+                    <h3><a href="product.html" style="color:inherit">لپ تاپ ۱۴ اینچی ایسوس مدل Zenbook 14</a></h3>
+                    <div class="newest-rating">
+                        <span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa-regular fa-star"></span>
+                        <span class="rate-count">(۱۹)</span>
+                    </div>
+                    <div class="newest-price-row">
+                        <div class="newest-price">۴۴,۰۰۰,۰۰۰ <small>تومان</small></div>
+                        <button type="button" class="newest-cart" aria-label="افزودن به سبد خرید"><span class="fa fa-shopping-cart"></span></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div style="height:30px"></div>
+</main>
+
+<div class="pd-toast" id="pdToast">
+    <span class="fa fa-check-circle"></span>
+    <span id="pdToastText">محصول به سبد خرید اضافه شد</span>
+</div>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-top">
+            <div class="footer-col footer-about">
+                <h3 class="morabba-font footer-logo"><span>شب یلدا</span></h3>
+                <p>شب یلدا، تجربه‌ای متفاوت از خرید آنلاین لوازم دیجیتال و خانگی؛ با ضمانت اصالت کالا، ارسال سریع و پشتیبانی واقعی.<br>شب یلدا، همدم شب‌های سردتان.</p>
+            </div>
+            <div class="footer-col">
+                <h4>دسترسی سریع</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">صفحه اصلی</a></li>
+                    <li><a href="categories.html">دسته‌بندی‌ها</a></li>
+                    <li><a href="best-seller.html">پر‌فروش‌ترین‌ها</a></li>
+                    <li><a href="specialoffers.html">تخفیف‌های ویژه</a></li>
+                    <li><a href="">مقالات</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>خدمات مشتریان</h4>
+                <ul class="footer-links">
+                    <li><a href="tracking.html">پیگیری سفارش</a></li>
+                    <li><a href="">رویه بازگشت کالا</a></li>
+                    <li><a href="">شرایط گارانتی</a></li>
+                    <li><a href="">سوالات متداول</a></li>
+                    <li><a href="">تماس با ما</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>تماس با ما</h4>
+                <ul class="footer-contact">
+                    <li><span class="fa fa-map-marker-alt"></span>تهران، خیابان ولیعصر، پلاک ۱۲۳</li>
+                    <li><span class="fa fa-phone"></span><a href="tel:02112345678">۰۲۱-۱۲۳۴۵۶۷۸</a></li>
+                    <li><span class="fa fa-envelope"></span><a href="mailto:info@shabyalda.ir">info@shabyalda.ir</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-trust">
+            <span class="footer-trust-title">نمادهای اعتماد</span>
+            <div class="footer-trust-logos">
+                <a href="" class="trust-item"><img src="img/symbol-1.png" alt="نماد اعتماد الکترونیکی"><span>نماد اعتماد الکترونیکی</span></a>
+                <a href="" class="trust-item"><img src="img/symbol-2.png" alt="نماد ساماندهی"><span>نماد ساماندهی</span></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© ۱۴۰۴ شب یلدا (SHAB YALDA) — تمامی حقوق مادی و معنوی محفوظ است.</p>
+            <p>ساخته شده با <span class="fa fa-heart"></span> برای خرید بهتر</p>
+        </div>
+    </div>
+</footer>
+
+<script src="js/script.js"></script>
+<script>
+    (function () {
+        // ---------- گالری تصاویر ----------
+        var mainImage = document.getElementById('pdMainImage');
+        var thumbs = document.querySelectorAll('.pd-thumb');
+        thumbs.forEach(function (thumb) {
+            thumb.addEventListener('click', function () {
+                thumbs.forEach(function (t) { t.classList.remove('active'); });
+                thumb.classList.add('active');
+                mainImage.src = thumb.dataset.img;
+            });
+        });
+
+        // ---------- انتخاب رنگ ----------
+        var colors = document.querySelectorAll('#pdColors .pd-chip');
+        var colorName = document.getElementById('pdColorName');
+        colors.forEach(function (chip) {
+            chip.addEventListener('click', function () {
+                colors.forEach(function (c) { c.classList.remove('active'); });
+                chip.classList.add('active');
+                colorName.textContent = chip.dataset.name;
+            });
+        });
+
+        // ---------- انتخاب حافظه و تغییر قیمت ----------
+        var basePrice = 59900000;
+        var priceValue = document.getElementById('pdPriceValue');
+        var storageName = document.getElementById('pdStorageName');
+        var storageChips = document.querySelectorAll('#pdStorage .pd-chip');
+        var quantity = document.getElementById('pdQty');
+
+        function faNum(value) {
+            return Number(value).toLocaleString('fa-IR');
+        }
+
+        storageChips.forEach(function (chip) {
+            chip.addEventListener('click', function () {
+                storageChips.forEach(function (c) { c.classList.remove('active'); });
+                chip.classList.add('active');
+                storageName.textContent = chip.dataset.name;
+                priceValue.textContent = faNum(basePrice + parseInt(chip.dataset.add, 10));
+            });
+        });
+
+        // ---------- انتخاب گارانتی ----------
+        document.querySelectorAll('#pdWarranty .pd-chip').forEach(function (chip) {
+            chip.addEventListener('click', function () {
+                chip.parentElement.querySelectorAll('.pd-chip').forEach(function (c) {
+                    c.classList.remove('active');
+                });
+                chip.classList.add('active');
+            });
+        });
+
+        // ---------- تعداد ----------
+        var qtyValue = 1;
+
+        document.getElementById('pdQtyPlus').addEventListener('click', function () {
+            if (qtyValue < 5) {
+                qtyValue++;
+                quantity.value = faNum(qtyValue);
+            }
+        });
+
+        document.getElementById('pdQtyMinus').addEventListener('click', function () {
+            if (qtyValue > 1) {
+                qtyValue--;
+                quantity.value = faNum(qtyValue);
+            }
+        });
+
+        // ---------- علاقه‌مندی ----------
+        var favBtn = document.getElementById('pdFav');
+        var favIcon = favBtn.querySelector('span');
+        favBtn.addEventListener('click', function () {
+            favBtn.classList.toggle('active');
+            var active = favBtn.classList.contains('active');
+            favIcon.className = active ? 'fa fa-heart' : 'fa-regular fa-heart';
+            showToast(active ? 'به علاقه‌مندی‌ها اضافه شد' : 'از علاقه‌مندی‌ها حذف شد');
+        });
+
+        // ---------- پیام کوچک ----------
+        var toast = document.getElementById('pdToast');
+        var toastText = document.getElementById('pdToastText');
+        var toastTimer = null;
+
+        function showToast(message) {
+            toastText.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () {
+                toast.classList.remove('show');
+            }, 2200);
+        }
+
+        document.getElementById('pdAddCart').addEventListener('click', function () {
+            showToast('محصول به سبد خرید اضافه شد');
+        });
+
+        // ---------- تب‌ها ----------
+        var tabButtons = document.querySelectorAll('.pd-tab-btn');
+        var tabPanels = document.querySelectorAll('.pd-tab-panel');
+
+        function activateTab(id) {
+            tabButtons.forEach(function (btn) {
+                btn.classList.toggle('active', btn.dataset.tab === id);
+            });
+            tabPanels.forEach(function (panel) {
+                panel.classList.toggle('active', panel.id === id);
+            });
+        }
+
+        tabButtons.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                activateTab(btn.dataset.tab);
+            });
+        });
+
+        document.querySelectorAll('.pd-meta a[href="#reviewsTab"]').forEach(function (link) {
+            link.addEventListener('click', function (event) {
+                event.preventDefault();
+                activateTab('reviewsTab');
+                document.getElementById('reviewsTab').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    })();
+</script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

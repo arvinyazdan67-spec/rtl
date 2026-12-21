@@ -87,10 +87,7 @@ d-none d-lg-flex justify-content-between align-items-center mt-2
             </ul>
         </div>
         <div class="main-navbar-bottom-left">
-            <p class="text-white">
-                <span class="fa fa-map-marker-alt text-white"></span>
-                آدرس خود را انتخاب نمایید.
-            </p>
+            <button type="button" class="address-picker-btn text-white" data-bs-toggle="modal" data-bs-target="#addressModal"><span class="fa fa-map-marker-alt"></span><span class="selected-address-label">آدرس خود را انتخاب نمایید.</span></button>
         </div>
     </div>
 </div>
@@ -140,10 +137,7 @@ d-none d-lg-flex justify-content-between align-items-center mt-2
 
         <div class="main-menu-divider"></div>
 
-        <div class="main-menu-address">
-            <span class="fa fa-map-marker-alt"></span>
-            <span>آدرس خود را انتخاب نمایید.</span>
-        </div>
+        <button type="button" class="main-menu-address address-picker-btn" data-bs-toggle="modal" data-bs-target="#addressModal"><span class="fa fa-map-marker-alt"></span><span class="selected-address-label">آدرس خود را انتخاب نمایید.</span></button>
 
         <a href="login.html" class="main-menu-account">
             <span>ورود یا ثبت نام</span>
@@ -656,7 +650,13 @@ d-none d-lg-flex justify-content-between align-items-center mt-2
     </div>
 </footer>
 
-<script src="script.js"></script>
+
+<div class="modal fade" id="addressModal" tabindex="-1" aria-labelledby="addressModalLabel" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content" dir="rtl"><div class="modal-header"><h5 class="modal-title" id="addressModalLabel">انتخاب آدرس</h5><button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="بستن"></button></div><div class="modal-body"><label for="yaldaAddressInput" class="form-label">آدرس تحویل سفارش</label><textarea id="yaldaAddressInput" class="form-control" rows="3" placeholder="استان، شهر، خیابان، پلاک و واحد"></textarea><small class="text-muted">آدرس انتخاب‌شده روی همین دستگاه ذخیره می‌شود.</small></div><div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">انصراف</button><button type="button" class="btn btn-primary" id="saveYaldaAddress">ذخیره آدرس</button></div></div></div></div>
+<script>
+(function(){var key="yalda-delivery-address";function refresh(){var value=localStorage.getItem(key)||"آدرس خود را انتخاب نمایید.";document.querySelectorAll(".selected-address-label").forEach(function(el){el.textContent=value;});var input=document.getElementById("yaldaAddressInput");if(input)input.value=localStorage.getItem(key)||"";}document.addEventListener("DOMContentLoaded",function(){refresh();var save=document.getElementById("saveYaldaAddress");if(save)save.addEventListener("click",function(){var input=document.getElementById("yaldaAddressInput");var value=input.value.trim();if(!value){input.focus();return;}localStorage.setItem(key,value);refresh();var modal=document.getElementById("addressModal");if(window.bootstrap&&modal)bootstrap.Modal.getOrCreateInstance(modal).hide();});});})();
+</script>
+
+<script src="script.js?v=20261221shared"></script>
     <script src="cart.js"></script>
 </body>
 </html>

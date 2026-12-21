@@ -1,10 +1,10 @@
 /* Safe, dependency-free icon glyphs for Android and desktop. */
 .fa,.fa-regular,.fa-solid{display:inline-flex;align-items:center;justify-content:center;font-family:Arial,sans-serif!important;font-style:normal;font-weight:700;line-height:1;min-width:1em;-webkit-font-smoothing:antialiased}
 .fa-bars:before{content:"≡"}
-.fa-search:before{content:"Q"}
-.fa-user:before{content:"●"}
-.fa-moon:before{content:"C"}
-.fa-sun:before{content:"*"}
+.fa-search:before{content:"⌕"}
+.fa-user:before{content:"♙"}
+.fa-moon:before{content:"☾"}
+.fa-sun:before{content:"☀"}
 .fa-shopping-cart:before{content:"🛒"}
 .fa-map-marker-alt:before{content:"●"}
 .fa-home:before{content:"⌂"}
